@@ -36,7 +36,9 @@ Hosting: Cloudflare Workers static assets (`wrangler.jsonc`), custom domain colc
 | `src/components/ProductCard.astro`, `Illustration.astro` | Product card (max 3 chips); our own SVG illustrations per category (no Amazon images) |
 | `src/lib/seo.ts` | JSON-LD helpers: Organization, WebSite, BreadcrumbList, FAQPage, ItemList. Never Product/Review/AggregateRating |
 | `src/lib/og.ts`, `src/pages/og/[...slug].png.ts` | Share images (1200×630) per page, rendered at build with resvg + DejaVu (`src/assets/fonts`). New page types need a card in `ogCards()`; `pnpm test:site` fails if a page's og:image is missing |
-| `src/pages/[legal].astro` | Legal notice + privacy |
+| `src/pages/medidor-cuna.astro`, `src/lib/fit.ts` | Cot measurer: inside size → standard mattress size and gap (thresholds `MAX_GAP`, `TIGHT`, orientative). Runs in the browser |
+| `data/checklist.yaml`, `src/lib/checklist.ts`, `src/pages/guias/lista-recien-nacido.astro` | Newborn checklist: sections and items linking to a product, an Amazon search or our page. Ticks are kept in `localStorage` (mentioned in the privacy page). Never link infant formula or medicines (tested) |
+| `src/pages/[legal].astro` | Legal notice + privacy. Keep it in sync with what the site stores (only the checklist's `localStorage`) |
 
 ## Rules
 

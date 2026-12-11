@@ -1,0 +1,246 @@
+---
+import Guide from "../../layouts/Guide.astro";
+import { getAmazon, getChecklist, getProducts } from "../../lib/data";
+import { amazonRel, amazonUrl } from "../../lib/amazon";
+import type { ChecklistItem } from "../../lib/checklist";
+
+const amazon = await getAmazon();
+const sections = await getChecklist();
+const products = new Map((await getProducts()).map((p) => [p.id, p]));
+const total = sections.reduce((n, s) => n + s.items.length, 0);
+
+function link(i: ChecklistItem): { href: string; external: boolean } | undefined {
+  if (i.page) return { href: i.page, external: false };
+  if (i.product) return { href: amazonUrl(products.get(i.product)!, amazon), external: true };
+  if (i.search) return { href: amazonUrl({ search: i.search }, amazon), external: true };
+  return undefined;
+}
+---
+
+<Guide slug="lista-recien-nacido">
+  <p>
+    Marca lo que ya tienes: la lista se guarda en tu navegador para que puedas volver más tarde. Las cantidades son
+    orientativas; lo marcado como <span class="tag">opcional</span> depende de tu casa y tu forma de organizarte.
+  </p>
+
+  <div class="bar no-print">
+    <div class="progress" aria-hidden="true"><span id="bar"></span></div>
+    <p><strong id="count">0</strong> de {total} preparados</p>
+    <div class="tools">
+      <button type="button" class="btn btn-sm" id="print">Imprimir</button>
+      <button type="button" class="link" id="reset">Vaciar lista</button>
+    </div>
+  </div>
+
+  <div id="list">
+    {
+      sections.map((s) => (
+        <section class="sec">
+          <h2 id={s.id}>{s.title}</h2>
+          {s.intro && <p class="muted">{s.intro}</p>}
+          <ul class="items">
+            {s.items.map((i) => {
+              const l = link(i);
+              return (
+                <li>
+                  <label>
+                    <input type="checkbox" data-id={i.id} />
+                    <span class="name">
+                      {i.name}
+                      {i.qty && <span class="qty">× {i.qty}</span>}
+                      {i.optional && <span class="tag">opcional</span>}
+                    </span>
+                  </label>
+                  {i.note && <span class="inote">{i.note}</span>}
+                  {l && (
+                    <a class="ilink no-print" href={l.href} {...(l.external ? { rel: amazonRel, target: "_blank" } : {})}>
+                      {l.external ? "Ver en Amazon ↗" : "Cómo elegir →"}
+                    </a>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ))
+    }
+  </div>
+
+  <h2>Lo que no necesitas (y mejor no poner en la cuna)</h2>
+  <ul>
+    <li>Almohada, edredón o mantas sueltas: el saco de dormir las sustituye.</li>
+    <li>Chichoneras o protectores acolchados para los barrotes.</li>
+    <li>Posicionadores o cojines para mantener al bebé de lado.</li>
+    <li>Peluches dentro de la cuna mientras duerme.</li>
+  </ul>
+  <p>Más en la guía de <a href="/guias/sueno-seguro/">sueño seguro</a>.</p>
+</Guide>
+
+<script>
+  // Ticked boxes live in this browser only (localStorage), never sent anywhere.
+  const KEY = "colchondebebe:lista-recien-nacido";
+  const boxes = [...document.querySelectorAll<HTMLInputElement>("#list input[type=checkbox]")];
+  const read = (): string[] => {
+    try {
+      return JSON.parse(localStorage.getItem(KEY) ?? "[]");
+    } catch {
+      return [];
+    }
+  };
+  const done = new Set(read());
+  function update() {
+    const n = boxes.filter((b) => b.checked).length;
+    document.getElementById("count")!.textContent = String(n);
+    (document.getElementById("bar") as HTMLElement).style.width = `${(n / boxes.length) * 100}%`;
+  }
+  for (const b of boxes) {
+    b.checked = done.has(b.dataset.id!);
+    b.addEventListener("change", () => {
+      if (b.checked) done.add(b.dataset.id!);
+      else done.delete(b.dataset.id!);
+      try {
+        localStorage.setItem(KEY, JSON.stringify([...done]));
+      } catch {
+        /* storage blocked: the list still works for this visit */
+      }
+      update();
+    });
+  }
+  update();
+  document.getElementById("print")!.addEventListener("click", () => print());
+  document.getElementById("reset")!.addEventListener("click", () => {
+    if (!confirm("¿Vaciar la lista? Se desmarcarán todas las casillas.")) return;
+    done.clear();
+    localStorage.removeItem(KEY);
+    for (const b of boxes) b.checked = false;
+    update();
+  });
+</script>
+
+<style>
+  .bar {
+    position: sticky;
+    top: 64px;
+    z-index: 5;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    padding: 12px 16px;
+    margin: 16px 0;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+  }
+  @media (max-width: 640px) {
+    .bar {
+      top: 100px;
+    }
+  }
+  .bar p {
+    margin: 0;
+  }
+  .progress {
+    flex: 1 1 160px;
+    height: 10px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    overflow: hidden;
+  }
+  .progress span {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: var(--good);
+    transition: width 0.2s;
+  }
+  .tools {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+  button.btn {
+    border: 0;
+    cursor: pointer;
+  }
+  button.link {
+    background: none;
+    border: 0;
+    padding: 0;
+    color: var(--link);
+    text-decoration: underline;
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.9rem;
+  }
+  .items {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .items li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2px 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .items label {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    cursor: pointer;
+  }
+  .items input {
+    width: 20px;
+    height: 20px;
+    margin-top: 2px;
+    accent-color: var(--good);
+    flex: none;
+  }
+  .items label:has(input:checked) .name {
+    text-decoration: line-through;
+    color: var(--muted);
+  }
+  .qty {
+    margin-left: 6px;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  .tag {
+    margin-left: 6px;
+    padding: 1px 8px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .inote {
+    grid-column: 1;
+    padding-left: 30px;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .ilink {
+    grid-column: 2;
+    grid-row: 1;
+    font-size: 0.88rem;
+    white-space: nowrap;
+    align-self: start;
+  }
+  @media print {
+    :global(.topbar),
+    :global(footer),
+    :global(.cta),
+    :global(.others),
+    .no-print {
+      display: none !important;
+    }
+    :global(body) {
+      background: #fff;
+      color: #000;
+    }
+  }
+</style>

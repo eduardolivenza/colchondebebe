@@ -83,7 +83,7 @@ const categoryTiles = [
         }
       </div>
       <p class="note">
-        ¿No sabes la medida? Mide el interior de la cuna o mira su manual. <a href="/guias/medidas-colchon-cuna/">Guía de medidas</a>
+        ¿No sabes la medida? Mide el interior de la cuna y usa el <a href="/medidor-cuna/">medidor de cuna</a>.
       </p>
     </fieldset>
 
@@ -144,6 +144,17 @@ const categoryTiles = [
     <nav class="tiles" aria-label="Colchones por medida">
       {sizeTiles.map(([key, s]) => <a class="tile" href={`/colchones/${key}/`}><strong>{s.label}</strong><span>{s.fits}</span></a>)}
     </nav>
+  </section>
+
+  <section class="block promo">
+    <a class="card promo-card" href="/medidor-cuna/">
+      <strong>Medidor de cuna</strong>
+      <span>Introduce la medida interior y te decimos qué colchón encaja sin huecos.</span>
+    </a>
+    <a class="card promo-card" href="/guias/lista-recien-nacido/">
+      <strong>Lista del recién nacido</strong>
+      <span>Todo lo que necesitas para la llegada del bebé, para ir marcando.</span>
+    </a>
   </section>
 
   <section class="band why">
@@ -367,6 +378,28 @@ const categoryTiles = [
   }
   .why {
     margin-top: 36px;
+  }
+  .promo {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  }
+  .promo-card {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    color: inherit;
+    text-decoration: none;
+    border-left: 6px solid var(--accent-strong);
+  }
+  .promo-card strong {
+    font-size: 1.15rem;
+  }
+  .promo-card span {
+    color: var(--muted);
+  }
+  .promo-card:hover strong {
+    color: var(--link);
   }
   .block {
     margin-top: 36px;

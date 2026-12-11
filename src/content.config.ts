@@ -3,11 +3,13 @@ import { z } from "astro/zod";
 import { file, glob } from "astro/loaders";
 import { productSchema } from "./lib/product";
 import { operatorSchema } from "./lib/operator";
+import { checklistSectionSchema } from "./lib/checklist";
 
 // Data lives outside src/ in data/ (data separate from code):
 // - data/products/*.yaml: one file per product (file name = id)
 // - data/amazon.yaml: Amazon Afiliados tag
 // - data/operator.yaml: site operator for the legal pages
+// - data/checklist.yaml: newborn checklist
 const products = defineCollection({
   loader: glob({ pattern: "*.yaml", base: "./data/products" }),
   schema: productSchema,
@@ -25,4 +27,9 @@ const operator = defineCollection({
   schema: operatorSchema,
 });
 
-export const collections = { products, amazon, operator };
+const checklist = defineCollection({
+  loader: file("./data/checklist.yaml"),
+  schema: checklistSectionSchema,
+});
+
+export const collections = { products, amazon, operator, checklist };

@@ -6,6 +6,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { parse } from "yaml";
 import { productSchema, sizes, type Size } from "./product.ts";
 import { guides } from "./guides.ts";
+import { checklistSectionSchema } from "./checklist.ts";
 
 const root = new URL("../../", import.meta.url);
 const productDir = new URL("data/products/", root);
@@ -58,4 +59,35 @@ test("guide registry and guide pages match", () => {
   assert.deepEqual([...guides.map((g) => g.slug)].sort(), pages);
   for (const g of guides) assert.match(g.updated, /^\d{4}-\d{2}-\d{2}$/);
   assert.ok(existsSync(new URL("src/pages/guias/index.astro", root)));
+});
+
+test("newborn checklist is valid and links only real products and pages", () => {
+  const raw = parse(readFileSync(new URL("data/checklist.yaml", root), "utf8")) as Record<string, unknown>;
+  const productIds = new Set(files.map((f) => f.replace(/\.yaml$/, "")));
+  const itemIds = new Set<string>();
+  const orders = new Set<number>();
+  for (const [key, value] of Object.entries(raw)) {
+    const section = checklistSectionSchema.parse(value);
+    assert.ok(!orders.has(section.order), `${key}: duplicate order ${section.order}`);
+    orders.add(section.order);
+    for (const item of section.items) {
+      assert.ok(!itemIds.has(item.id), `duplicate item id ${item.id}`);
+      itemIds.add(item.id);
+      if (item.product) assert.ok(productIds.has(item.product), `${item.id}: unknown product ${item.product}`);
+      if (item.page) {
+        const page = item.page.replace(/^\/|\/$/g, "");
+        assert.ok(
+          existsSync(new URL(`src/pages/${page}.astro`, root)) || existsSync(new URL(`src/pages/${page}/index.astro`, root)),
+          `${item.id}: no page for ${item.page}`,
+        );
+      }
+    }
+  }
+});
+
+test("checklist never links infant formula or medicines", () => {
+  const text = readFileSync(new URL("data/checklist.yaml", root), "utf8").replace(/^#.*$/gm, "").toLowerCase();
+  for (const word of ["leche de fórmula", "leche de formula", "leche infantil", "paracetamol", "ibuprofeno", "suero"]) {
+    assert.ok(!text.includes(word), `checklist mentions "${word}"`);
+  }
 });

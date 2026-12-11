@@ -1,0 +1,61 @@
+# Newborn checklist: sections in page order (top-level key = section id).
+# Schema and link rules: src/lib/checklist.ts. Quantities are orientative.
+# No infant formula (advertising restricted in Spain) and no medicines.
+dormir:
+  title: Para dormir
+  order: 1
+  intro: Lo primero que vas a usar. La cuna debe estar despejada, sin almohadas ni chichoneras.
+  items:
+    - { id: cuna, name: "Cuna, minicuna o cuna de colecho", product: minicuna-colecho, note: "Con la norma EN 716 (cunas) o EN 1130 (colecho y moisés)." }
+    - { id: colchon, name: "Colchón firme de la medida exacta", page: /medidor-cuna/, note: "Usa el medidor para acertar con la medida." }
+    - { id: protector, name: "Protector de colchón impermeable", qty: "2", product: protector-colchon-impermeable }
+    - { id: bajeras, name: "Sábanas bajeras ajustables", qty: "3", product: sabanas-bajeras-ajustables }
+    - { id: saco, name: "Saco de dormir", qty: "2", product: saco-dormir-bebe, note: "El TOG según la temperatura: mira la guía de sacos." }
+    - { id: termometro-hab, name: "Termómetro de habitación", product: termometro-habitacion, optional: true }
+    - { id: vigilabebes, name: "Vigilabebés", product: vigilabebes-video, optional: true }
+paseo:
+  title: Paseo y coche
+  order: 2
+  items:
+    - { id: silla-coche, name: "Silla de coche a contramarcha (i-Size, R129)", search: "silla coche bebe isize grupo 0", note: "Obligatoria para viajar en coche, también al salir del hospital." }
+    - { id: carrito, name: "Cochecito o carrito con capazo", search: "cochecito bebe capazo" }
+    - { id: portabebes, name: "Portabebés ergonómico o fular", search: "portabebes ergonomico recien nacido", optional: true }
+    - { id: bolso, name: "Bolso cambiador", search: "bolso cambiador bebe", optional: true }
+panal:
+  title: Cambio de pañal
+  order: 3
+  items:
+    - { id: panales, name: "Pañales talla recién nacido", qty: "1–2 paquetes", search: "pañales talla 1 recien nacido", note: "No compres muchos de la talla 1: se quedan pequeños pronto." }
+    - { id: toallitas, name: "Toallitas sin perfume o gasas y agua", search: "toallitas bebe sin perfume" }
+    - { id: crema-panal, name: "Crema para el culito", search: "crema pañal bebe" }
+    - { id: cambiador, name: "Cambiador o colchoneta de cambio", search: "cambiador bebe colchoneta" }
+bano:
+  title: Baño e higiene
+  order: 4
+  items:
+    - { id: banera, name: "Bañera de bebé", search: "bañera bebe" }
+    - { id: termometro-bano, name: "Termómetro de baño", search: "termometro baño bebe", optional: true, note: "El agua, a unos 37 °C." }
+    - { id: toallas, name: "Toallas con capucha", qty: "2", search: "toalla capucha bebe" }
+    - { id: gel, name: "Gel suave para bebé", search: "gel baño bebe piel sensible" }
+    - { id: unas, name: "Tijeras de punta redonda o lima", search: "tijeras uñas bebe punta redonda" }
+    - { id: termometro, name: "Termómetro digital", search: "termometro digital bebe" }
+ropa:
+  title: Ropa de las primeras semanas
+  order: 5
+  intro: Talla 0–1 mes o 1 mes. Lava todo antes del primer uso.
+  items:
+    - { id: bodies, name: "Bodies", qty: "6–8", search: "body bebe recien nacido algodon" }
+    - { id: pijamas, name: "Pijamas o peleles", qty: "6", search: "pelele bebe recien nacido" }
+    - { id: calcetines, name: "Calcetines o patucos", qty: "4–6 pares", search: "calcetines bebe recien nacido" }
+    - { id: gorro, name: "Gorro para salir (no para dormir)", qty: "1–2", search: "gorro bebe recien nacido algodon" }
+    - { id: muselinas, name: "Muselinas", qty: "4–6", search: "muselinas bebe algodon" }
+alimentacion:
+  title: Alimentación
+  order: 6
+  intro: Depende de cómo vayas a alimentar a tu bebé; la matrona o el pediatra te orientarán.
+  items:
+    - { id: cojin, name: "Cojín de lactancia", search: "cojin lactancia", optional: true }
+    - { id: discos, name: "Discos protectores de lactancia", search: "discos lactancia", optional: true }
+    - { id: sacaleches, name: "Sacaleches", search: "sacaleches", optional: true }
+    - { id: biberones, name: "Biberones y escobilla", search: "biberones recien nacido anticolicos", optional: true }
+    - { id: baberos, name: "Baberos", qty: "4", search: "baberos bebe algodon" }

@@ -3,6 +3,13 @@
 // and sources were checked.
 export const guides = [
   {
+    slug: "lista-recien-nacido",
+    title: "Lista del recién nacido: todo lo que necesitas",
+    description: "Lista para marcar con lo imprescindible para la llegada del bebé: dormir, paseo, pañal, baño, ropa y alimentación, con cantidades orientativas.",
+    published: "2026-12-11",
+    updated: "2026-12-11",
+  },
+  {
     slug: "como-elegir-colchon-bebe",
     title: "Cómo elegir el colchón de tu bebé",
     description: "Medida, firmeza, material, funda y norma de seguridad: lo que importa al elegir un colchón de cuna.",

@@ -8,6 +8,7 @@ export const AMAZON_NOTICE =
 export const nav = [
   { href: "/", label: "Encuentra tu colchón" },
   { href: "/colchones/", label: "Colchones" },
+  { href: "/medidor-cuna/", label: "Medidor" },
   { href: "/accesorios/", label: "Accesorios" },
   { href: "/guias/", label: "Guías" },
 ];

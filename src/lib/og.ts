@@ -24,6 +24,7 @@ export function ogCards(): Promise<OgCard[]> {
     { path: "/colchones/", tag: "Colchones", title: "Colchones de bebé por medida" },
     ...(Object.keys(sizes) as Size[]).map((s) => ({ path: `/colchones/${s}/`, tag: "Colchones", title: sizePages[s].h1 })),
     { path: "/accesorios/", tag: "Accesorios", title: "Todo para el sueño del recién nacido" },
+    { path: "/medidor-cuna/", tag: "Herramienta", title: "Medidor de cuna: qué colchón necesitas" },
     { path: "/guias/", tag: "Guías", title: "Guías sobre el colchón y el sueño del bebé" },
     ...guides.map((g) => ({ path: `/guias/${g.slug}/`, tag: "Guía", title: g.title })),
     ...(await getProducts()).map((p) => ({ path: `/producto/${p.id}/`, tag: "Qué comprobar", title: p.name })),
