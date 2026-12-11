@@ -13,6 +13,22 @@ if (liveAt !== -1) {
     process.exit(1);
   }
   const text = async (u) => (await fetch(u)).text();
+  // Right after the first deploy to a custom domain, its DNS record may not resolve
+  // yet: retry the sitemap for up to 3 minutes before failing.
+  for (let attempt = 1; ; attempt++) {
+    try {
+      const r = await fetch(`${base}/sitemap-index.xml`);
+      if (r.ok) break;
+      throw new Error(`HTTP ${r.status}`);
+    } catch (e) {
+      if (attempt >= 18) {
+        console.error(`${base} not reachable: ${e.cause?.code ?? e.message}`);
+        process.exit(1);
+      }
+      console.log(`${base} not reachable yet (${e.cause?.code ?? e.message}), retrying in 10 s…`);
+      await new Promise((r) => setTimeout(r, 10_000));
+    }
+  }
   const urls = [];
   for (const [, sm] of (await text(`${base}/sitemap-index.xml`)).matchAll(/<loc>([^<]+)<\/loc>/g)) {
     // The sitemap carries the configured SITE_URL; fetch it from the site under test.
