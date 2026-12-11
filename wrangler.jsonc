@@ -5,8 +5,11 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "colchondebebe",
   "compatibility_date": "2026-11-25",
-  // Add the custom domain once bought, e.g.:
-  // "routes": [{ "pattern": "colchondebebe.com", "custom_domain": true }],
+  // Custom Domain: Cloudflare creates the DNS record and certificate on deploy.
+  // Needs colchondebebe.com as a zone in the same Cloudflare account.
+  // www.colchondebebe.com is not attached (exact-match only); add a redirect rule
+  // www -> apex in the dashboard if needed.
+  "routes": [{ "pattern": "colchondebebe.com", "custom_domain": true }],
   "assets": {
     "directory": "./dist",
     "not_found_handling": "404-page"
