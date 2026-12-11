@@ -1,0 +1,251 @@
+---
+import Base from "../layouts/Base.astro";
+import { getAmazon } from "../lib/data";
+import { MAX_GAP, TIGHT } from "../lib/fit";
+import { breadcrumbs, faqPage, type Faq } from "../lib/seo";
+
+const amazon = await getAmazon();
+const faqs: Faq[] = [
+  {
+    q: "¿Cómo mido el interior de la cuna?",
+    a: "Con una cinta métrica, de barrote a barrote y a la altura de la base donde va el colchón: el largo por un lado y el ancho por otro. Si la base tiene varias alturas, mide en la que vayas a usar.",
+  },
+  {
+    q: "¿Cuánto hueco puede quedar entre colchón y cuna?",
+    a: `Lo ideal es que no quede hueco. Como referencia práctica, si entre el colchón y el lateral caben más de dos dedos (unos ${MAX_GAP} cm), el colchón es demasiado pequeño.`,
+  },
+  {
+    q: "¿Y si mi cuna no tiene una medida estándar?",
+    a: "Busca la medida del colchón en el manual o en la web del fabricante de la cuna; muchos venden su propio colchón. También hay colchones a medida.",
+  },
+];
+const site = Astro.site!;
+const jsonLd = [
+  breadcrumbs(site, [{ name: "Medidor de cuna" }]),
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: "Medidor de cuna",
+    applicationCategory: "UtilitiesApplication",
+    operatingSystem: "Cualquiera (navegador)",
+    url: new URL("/medidor-cuna/", site).href,
+    inLanguage: "es-ES",
+    offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
+  },
+  faqPage(faqs),
+];
+---
+
+<Base
+  title="Medidor de cuna: qué colchón necesitas según la medida"
+  description="Introduce la medida interior de tu cuna, minicuna o cuna de colecho y te decimos qué medida de colchón buscar y si quedaría hueco."
+  jsonLd={jsonLd}
+>
+  <p class="crumbs"><a href="/">Inicio</a> › Medidor de cuna</p>
+  <h1>Medidor de cuna</h1>
+  <p class="lead">
+    Mide el <strong>interior</strong> de la cuna y te decimos qué medida de colchón buscar y si quedaría algún hueco
+    peligroso.
+  </p>
+
+  <form id="fit" class="card" novalidate>
+    <div class="inputs">
+      <label>
+        <span>Ancho interior</span>
+        <span class="field"><input name="a" type="text" inputmode="decimal" pattern="[0-9]+([.,][0-9]+)?" autocomplete="off" placeholder="60" required /> cm</span>
+      </label>
+      <label>
+        <span>Largo interior</span>
+        <span class="field"><input name="b" type="text" inputmode="decimal" pattern="[0-9]+([.,][0-9]+)?" autocomplete="off" placeholder="120" required /> cm</span>
+      </label>
+      <button type="submit" class="btn">Comprobar</button>
+    </div>
+    <p class="note">Mide de barrote a barrote, a la altura de la base. El orden da igual.</p>
+  </form>
+
+  <section id="out" hidden aria-live="polite">
+    <div class="card result">
+      <div class="verdict">
+        <p id="o-title" class="big"></p>
+        <p id="o-text"></p>
+        <p id="o-actions" class="actions"></p>
+        <p id="o-others" class="note"></p>
+      </div>
+      <svg id="o-svg" viewBox="0 0 200 120" role="img" aria-labelledby="o-svg-title">
+        <title id="o-svg-title">Dibujo a escala de la cuna y el colchón</title>
+      </svg>
+    </div>
+  </section>
+
+  <section class="faq">
+    <h2>Preguntas frecuentes</h2>
+    {faqs.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+  </section>
+  <p>
+    Más detalles en la <a href="/guias/medidas-colchon-cuna/">guía de medidas</a> y en
+    {" "}<a href="/colchones/">colchones por medida</a>.
+  </p>
+
+  <script type="application/json" id="fit-data" set:html={JSON.stringify({ amazon, MAX_GAP, TIGHT })} />
+</Base>
+
+<script>
+  import { findMattress, type Fit } from "../lib/fit";
+  import { amazonRel, amazonUrl, type AmazonConfig } from "../lib/amazon";
+
+  const { amazon, MAX_GAP } = JSON.parse(document.getElementById("fit-data")!.textContent!) as {
+    amazon: AmazonConfig;
+    MAX_GAP: number;
+  };
+  const form = document.getElementById("fit") as HTMLFormElement;
+  const out = document.getElementById("out")!;
+  const $ = (id: string) => document.getElementById(id)!;
+  const cm = (n: number) => `${n.toLocaleString("es-ES")} cm`;
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
+
+  function gapText(f: Fit): string {
+    const part = (g: number, what: string) =>
+      g < 0 ? `${cm(-g)} más ${what === "ancho" ? "ancho" : "largo"} que la cuna` : g === 0 ? `sin holgura de ${what}` : `${cm(g)} de holgura de ${what}`;
+    return `${part(f.gapWidth, "ancho")} y ${part(f.gapLength, "largo")}`;
+  }
+
+  function links(f: Fit): string {
+    const search = amazonUrl({ search: `colchon cuna ${f.size.width}x${f.size.length}` }, amazon);
+    const page = f.size.page ? `<a class="btn btn-sm" href="/colchones/${f.size.page}/">Ver colchones ${f.size.width} × ${f.size.length}</a>` : "";
+    return `${page} <a class="${page ? "" : "btn btn-sm"}" href="${esc(search)}" rel="${amazonRel}" target="_blank">Buscar en Amazon ↗</a>`;
+  }
+
+  /** Cot (outline) and mattress (filled) to scale; mattress pushed to one corner to show the gap. */
+  function draw(cotW: number, cotL: number, f: Fit | undefined) {
+    const svg = $("o-svg");
+    const W = Math.max(cotL, f ? f.size.length : 0);
+    const H = Math.max(cotW, f ? f.size.width : 0);
+    const k = Math.min(180 / W, 100 / H);
+    const x0 = 10, y0 = 10;
+    let html = `<title id="o-svg-title">Dibujo a escala de la cuna y el colchón</title>`;
+    html += `<rect x="${x0}" y="${y0}" width="${cotL * k}" height="${cotW * k}" rx="3" fill="none" stroke="var(--accent-strong)" stroke-width="2.5"/>`;
+    if (f) {
+      const over = f.gapWidth < 0 || f.gapLength < 0;
+      html += `<rect x="${x0 + 1.5}" y="${y0 + 1.5}" width="${f.size.length * k - 3}" height="${f.size.width * k - 3}" rx="3" fill="${over ? "var(--pink)" : "var(--accent-soft)"}" stroke="var(--link)" stroke-width="1"/>`;
+      if (f.gapLength > 0) html += `<rect x="${x0 + f.size.length * k}" y="${y0}" width="${f.gapLength * k}" height="${cotW * k}" fill="${f.gapLength > MAX_GAP ? "#e2574c" : "var(--butter)"}" opacity="0.8"/>`;
+      if (f.gapWidth > 0) html += `<rect x="${x0}" y="${y0 + f.size.width * k}" width="${cotL * k}" height="${f.gapWidth * k}" fill="${f.gapWidth > MAX_GAP ? "#e2574c" : "var(--butter)"}" opacity="0.8"/>`;
+    }
+    svg.setAttribute("viewBox", `0 0 ${W * k + 20} ${H * k + 20}`);
+    svg.innerHTML = html;
+  }
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+    const a = parseFloat(String(data.get("a")).replace(",", "."));
+    const b = parseFloat(String(data.get("b")).replace(",", "."));
+    const r = findMattress(a, b);
+    out.hidden = false;
+    $("o-others").textContent = "";
+    if (!r.ok && r.reason === "invalid") {
+      $("o-title").textContent = "Revisa las medidas";
+      $("o-text").textContent = "Introduce el ancho y el largo interiores en centímetros (entre 30 y 200).";
+      $("o-actions").innerHTML = "";
+      draw(1, 1, undefined);
+      $("o-svg").innerHTML = "";
+      return;
+    }
+    const cotW = Math.min(a, b), cotL = Math.max(a, b);
+    if (r.ok) {
+      const f = r.best;
+      $("o-title").textContent = `Busca un colchón de ${f.size.width} × ${f.size.length} cm`;
+      $("o-text").textContent =
+        (f.verdict === "exacto"
+          ? "Encaja sin huecos: "
+          : f.verdict === "bien"
+            ? "Encaja con algo de holgura, dentro de lo razonable: "
+            : "Encaja justo; un colchón de espuma suele entrar comprimiéndolo un poco: ") + gapText(f) + ".";
+      $("o-actions").innerHTML = links(f);
+      if (r.others.length) $("o-others").textContent = `También podría servir: ${r.others.map((o) => `${o.size.width} × ${o.size.length} cm`).join(", ")}.`;
+      draw(cotW, cotL, f);
+    } else {
+      const c = r.closest!;
+      $("o-title").textContent = "Ninguna medida estándar encaja bien";
+      $("o-text").textContent =
+        `La más cercana es ${c.size.width} × ${c.size.length} cm, pero dejaría ${gapText(c)}. ` +
+        `Con más de ${MAX_GAP} cm de hueco el colchón es demasiado pequeño. Mira la medida en el manual de la cuna o busca un colchón a medida.`;
+      $("o-actions").innerHTML = `<a class="btn btn-sm" href="${esc(amazonUrl({ search: `colchon cuna a medida ${Math.round(cotW)}x${Math.round(cotL)}` }, amazon))}" rel="${amazonRel}" target="_blank">Buscar colchón a medida ↗</a>`;
+      draw(cotW, cotL, c);
+    }
+    out.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+</script>
+
+<style>
+  .inputs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    align-items: flex-end;
+  }
+  label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-weight: 700;
+  }
+  .field {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 400;
+  }
+  input {
+    width: 110px;
+    font-size: 1.1rem;
+    padding: 8px 10px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg);
+    color: var(--fg);
+  }
+  input:focus {
+    border-color: var(--accent-strong);
+  }
+  button.btn {
+    border: 0;
+    font-size: 1rem;
+    cursor: pointer;
+  }
+  #out {
+    margin-top: 20px;
+  }
+  .result {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: 1fr 260px;
+    align-items: center;
+    border: 2px solid var(--accent-strong);
+  }
+  @media (max-width: 640px) {
+    .result {
+      grid-template-columns: 1fr;
+    }
+  }
+  .big {
+    font-size: 1.3rem;
+    font-weight: 800;
+    margin: 0 0 6px;
+  }
+  .verdict p {
+    margin-top: 0;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+    align-items: center;
+  }
+  #o-svg {
+    width: 100%;
+    height: auto;
+  }
+  .faq {
+    margin-top: 32px;
+  }
+</style>

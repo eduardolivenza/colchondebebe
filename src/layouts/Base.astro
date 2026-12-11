@@ -183,10 +183,13 @@ const current = (href: string) =>
     color: var(--link);
   }
   /* Narrow screens: one row that scrolls sideways instead of wrapping. */
+  /* Narrow screens: the nav is one row that scrolls sideways. A grid column of
+     minmax(0, 1fr) stops the nav's full width from widening the page (which made
+     phones zoom out). */
   @media (max-width: 640px) {
     header {
-      flex-direction: column;
-      align-items: stretch;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
     }
     header nav {
       overflow-x: auto;

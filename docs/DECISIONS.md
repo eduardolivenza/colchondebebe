@@ -28,3 +28,12 @@ Static Astro site, data in YAML (`data/`), Cloudflare Workers static assets, no 
 
 ## 2026-12-11 · Share images with resvg, not satori
 **Why:** cards are a fixed layout (tag, title, footer), so a hand-written SVG rendered by resvg is enough; satori (used in balcony-solar) adds a dependency for flexbox layout we don't need.
+
+## 2026-12-11 · Newborn checklist keeps ticks in localStorage
+**Why:** a list people fill in over weeks is only useful if it remembers. Data stays in the browser (never sent), only for the function the visitor uses, so no consent banner is needed under LSSI art. 22.2 (strictly necessary for a service the user asked for); the privacy page says so and "Vaciar lista" clears it.
+
+## 2026-12-11 · No infant formula or medicines in the checklist
+**Why:** advertising infant formula (preparados para lactantes) is restricted in Spain, and medicines are a health decision for the paediatrician. A unit test fails if the checklist mentions them.
+
+## 2026-12-11 · Cot measurer thresholds are orientative
+**Why:** EN 716 / EN 16890 define the fit, but we haven't read their exact figures. The measurer uses the practical "two fingers" rule (≤ 3 cm of play per dimension) and says so; constants in `src/lib/fit.ts`.

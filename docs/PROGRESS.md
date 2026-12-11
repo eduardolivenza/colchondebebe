@@ -12,7 +12,14 @@
 - New look: sticky header with section highlight, scrolling nav on mobile, compact product cards with illustrations, home with trust points, size tiles, categories, guides and FAQ; product pages with a buy box.
 - SEO: landing page per size (`/colchones/<size>/`), share images for every page, JSON-LD (Organization, WebSite, BreadcrumbList, FAQPage, ItemList, Article with dates and image), theme-color, new guide "saco de dormir TOG".
 
+## 2026-12-11 · Checklist and cot measurer
+- `/guias/lista-recien-nacido/`: 31 items in 6 sections with quantities, links to Amazon or our pages, progress bar, print view, ticks remembered in the browser.
+- `/medidor-cuna/`: inside size → mattress size, gap per dimension, drawing to scale, links to the size page and Amazon. Added to the nav and linked from home, size pages and the size guide.
+- Fixed: on phones the header nav widened the page to ~640 px, so the whole site was zoomed out (live since the UI PR).
+
 ## Next
 1. Add colchondebebe.com to the Associates website list (tag `solarbalcon-21` is set) and to Google Search Console (submit the sitemap).
 2. Pin verified products (`asin`) for the most common sizes (60×120, 70×140).
-3. More guides for SEO: "mejor colchón cuna 60x120", "colchón cuna de colecho", "protector colchón cuna", "saco de dormir TOG".
+3. Compatibility pages per popular cot / co-sleeper model (sizes from manufacturer sources only).
+4. TOG calculator; more guides (cuándo cambiar el colchón, cuna de viaje, protector, chichoneras, temperatura habitación).
+5. "Quiénes somos y cómo elegimos" page; Pinterest pins for the checklist.
