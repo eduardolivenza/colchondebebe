@@ -10,6 +10,5 @@
 
 ## Next
 1. Add colchondebebe.com to the Associates website list (tag `solarbalcon-21` is set) and to Google Search Console (submit the sitemap).
-3. Create the GitHub repo and copy the deploy workflow from balcony-solar (`.github/workflows/deploy.yml`).
-4. Pin verified products (`asin`) for the most common sizes (60×120, 70×140).
-5. More guides for SEO: "mejor colchón cuna 60x120", "colchón cuna de colecho", "protector colchón cuna", "saco de dormir TOG".
+2. Pin verified products (`asin`) for the most common sizes (60×120, 70×140).
+3. More guides for SEO: "mejor colchón cuna 60x120", "colchón cuna de colecho", "protector colchón cuna", "saco de dormir TOG".
