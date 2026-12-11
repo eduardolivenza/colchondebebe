@@ -3,6 +3,7 @@ import Base from "../layouts/Base.astro";
 import ProductCard from "../components/ProductCard.astro";
 import { getAmazon, getProducts } from "../lib/data";
 import { categories, type Category } from "../lib/product";
+import { breadcrumbs } from "../lib/seo";
 
 const amazon = await getAmazon();
 const products = await getProducts();
@@ -15,16 +16,18 @@ const groups = (Object.keys(categories) as Category[])
 <Base
   title="Accesorios para el sueño del bebé: protector, sábanas, saco y cuna"
   description="Lo que necesitas además del colchón: protector impermeable, sábanas bajeras ajustables, saco de dormir, cuna de colecho y vigilabebés."
+  jsonLd={[breadcrumbs(Astro.site!, [{ name: "Accesorios" }])]}
 >
+  <p class="crumbs"><a href="/">Inicio</a> › Accesorios</p>
   <h1>Todo para el sueño del recién nacido</h1>
-  <p class="muted">
+  <p class="lead">
     Además del colchón: lo básico para la cuna, siguiendo las recomendaciones de sueño seguro (sin almohadas, chichoneras ni
     mantas sueltas).
   </p>
   {
     groups.map((g) => (
       <section>
-        <h2>{categories[g.c]}</h2>
+        <h2 id={g.c}>{categories[g.c]}</h2>
         <div class="grid">
           {g.items.map((p) => <ProductCard product={p} amazon={amazon} />)}
         </div>
@@ -42,6 +45,6 @@ const groups = (Object.keys(categories) as Category[])
 
 <style>
   section {
-    margin-top: 28px;
+    margin-top: 32px;
   }
 </style>

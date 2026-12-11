@@ -3,25 +3,59 @@ import Base from "../layouts/Base.astro";
 import { getAmazon, getProducts } from "../lib/data";
 import { features, materials, sizes } from "../lib/product";
 import { SITE_NAME } from "../lib/site";
+import { faqPage, organization, website, type Faq } from "../lib/seo";
+import { guides } from "../lib/guides";
+import Illustration from "../components/Illustration.astro";
 
 const products = await getProducts();
 const amazon = await getAmazon();
 const priorityKeys = ["desenfundable", "doble-cara", "transpirable", "hipoalergenico"] as const;
 const description =
   "Encuentra el colchón de cuna adecuado para tu bebé en 3 preguntas: medida, material y lo que más te importa. Con consejos de sueño seguro y enlaces a Amazon.es.";
-const jsonLd = [
-  { "@context": "https://schema.org", "@type": "WebSite", name: SITE_NAME, url: Astro.site?.href, inLanguage: "es" },
+const faqs: Faq[] = [
+  {
+    q: "¿Qué medida tiene un colchón de cuna?",
+    a: "La más habitual en España es 60 × 120 cm (cuna estándar); las cunas convertibles suelen usar 70 × 140 cm. Minicunas, cunas de colecho y moisés varían según el modelo: mira siempre el manual.",
+  },
+  {
+    q: "¿El colchón del bebé debe ser duro o blando?",
+    a: "Firme. El bebé no debe hundirse: al presionar con la mano, el colchón tiene que recuperar la forma enseguida. Nada de toppers ni capas blandas encima.",
+  },
+  {
+    q: "¿Qué norma de seguridad debe cumplir?",
+    a: "La norma europea para colchones de cuna es la UNE-EN 16890. Busca en la ficha del producto que el fabricante declare cumplirla.",
+  },
+  {
+    q: "¿Puedo usar un colchón heredado?",
+    a: "Mejor uno nuevo. Si reutilizas uno, comprueba que siga firme y plano, sin hundimientos, manchas ni olores, y que encaje en la cuna sin huecos.",
+  },
 ];
+const site = Astro.site!;
+const jsonLd = [website(site), organization(site), faqPage(faqs)];
+const sizeTiles = Object.entries(sizes) as [keyof typeof sizes, (typeof sizes)[keyof typeof sizes]][];
+const categoryTiles = [
+  { kind: "protector", label: "Protector impermeable" },
+  { kind: "sabanas", label: "Sábanas bajeras" },
+  { kind: "saco", label: "Saco de dormir" },
+  { kind: "cuna", label: "Cunas y colecho" },
+  { kind: "descanso", label: "Vigilabebés" },
+] as const;
 ---
 
 <Base title={`${SITE_NAME}: cómo elegir el colchón de cuna para tu bebé`} description={description} jsonLd={jsonLd}>
   <section class="hero">
     <div>
+      <p class="kicker">Guía independiente · Gratis y sin registro</p>
       <h1>El colchón adecuado para que tu bebé duerma seguro</h1>
       <p class="lead">
         Responde 3 preguntas y te decimos qué colchón buscar para su cuna, minicuna o moisés, qué comprobar antes de
         comprarlo y qué accesorios necesitas.
       </p>
+      <ul class="trust">
+        <li>Criterios de seguridad (UNE-EN 16890)</li>
+        <li>Sin reseñas inventadas</li>
+        <li>Tus respuestas no salen de tu navegador</li>
+      </ul>
     </div>
     <svg class="moon" viewBox="0 0 120 120" aria-hidden="true">
       <circle cx="60" cy="60" r="58" fill="var(--accent-soft)" />
@@ -105,6 +139,13 @@ const jsonLd = [
     <p><a href="/guias/sueno-seguro/">Consejos de sueño seguro para tu bebé →</a></p>
   </section>
 
+  <section class="block">
+    <h2>¿Ya sabes la medida?</h2>
+    <nav class="tiles" aria-label="Colchones por medida">
+      {sizeTiles.map(([key, s]) => <a class="tile" href={`/colchones/${key}/`}><strong>{s.label}</strong><span>{s.fits}</span></a>)}
+    </nav>
+  </section>
+
   <section class="band why">
     <h2>Por qué importa el colchón</h2>
     <p>
@@ -112,6 +153,39 @@ const jsonLd = [
       mantas sueltas ni peluches. Un colchón blando, pequeño o desgastado es un riesgo, no solo una cuestión de comodidad.
     </p>
     <p><a href="/guias/como-elegir-colchon-bebe/">Cómo elegir el colchón de tu bebé, paso a paso →</a></p>
+  </section>
+
+  <section class="block">
+    <h2>Todo para la cuna</h2>
+    <div class="cats">
+      {
+        categoryTiles.map((c) => (
+          <a class="cat" href="/accesorios/">
+            <span class={`thumb thumb-${c.kind}`}><Illustration kind={c.kind} size={48} /></span>
+            {c.label}
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>Guías</h2>
+    <div class="grid">
+      {
+        guides.map((g) => (
+          <a class="card guide" href={`/guias/${g.slug}/`}>
+            <strong>{g.title}</strong>
+            <span>{g.description}</span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="block faq">
+    <h2>Preguntas frecuentes</h2>
+    {faqs.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
   </section>
 
   <script type="application/json" id="quiz-data" set:html={JSON.stringify({ products, amazon }).replace(/</g, "\\u003c")} />
@@ -132,7 +206,7 @@ const jsonLd = [
   const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
   function card(p: Product, extra = ""): string {
     return `<article class="card"><h4><a href="/producto/${p.id}/">${esc(p.name)}</a></h4><p>${esc(p.summary)}</p>${extra}
-      <a class="btn" href="${esc(amazonUrl(p, amazon))}" rel="${amazonRel}" target="_blank">Ver en Amazon</a></article>`;
+      <a class="btn btn-sm" href="${esc(amazonUrl(p, amazon))}" rel="${amazonRel}" target="_blank">Ver en Amazon ↗</a></article>`;
   }
 
   form.addEventListener("submit", (e) => {
@@ -174,16 +248,37 @@ const jsonLd = [
     margin: 8px 0 20px;
   }
   .hero h1 {
-    font-size: clamp(1.7rem, 4vw, 2.5rem);
     margin: 0 0 10px;
   }
+  .kicker {
+    display: inline-block;
+    margin: 0 0 10px;
+    padding: 3px 12px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--link);
+    font-weight: 700;
+    font-size: 0.85rem;
+  }
   .lead {
-    font-size: 1.1rem;
-    color: var(--muted);
     margin: 0;
   }
+  .trust {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    padding: 0;
+    margin: 14px 0 0;
+    list-style: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  .trust li::before {
+    content: "✓ ";
+    color: var(--good);
+  }
   .moon {
-    width: 140px;
+    width: 180px;
     flex: none;
   }
   @media (max-width: 600px) {
@@ -204,7 +299,7 @@ const jsonLd = [
   .options {
     display: grid;
     gap: 8px;
-    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   }
   .opt {
     display: flex;
@@ -263,10 +358,51 @@ const jsonLd = [
     margin-top: auto;
     align-self: flex-start;
   }
+  #result :global(.grid .card p) {
+    color: var(--muted);
+    font-size: 0.93rem;
+  }
   .checks li {
     margin-bottom: 6px;
   }
   .why {
-    margin-top: 32px;
+    margin-top: 36px;
+  }
+  .block {
+    margin-top: 36px;
+  }
+  .cats {
+    display: grid;
+    gap: 12px;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  }
+  .cat {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: inherit;
+    text-decoration: none;
+  }
+  .cat .thumb {
+    height: 80px;
+  }
+  .cat:hover {
+    color: var(--link);
+  }
+  .guide {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: inherit;
+    text-decoration: none;
+  }
+  .guide span {
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+  .guide:hover strong {
+    color: var(--link);
   }
 </style>

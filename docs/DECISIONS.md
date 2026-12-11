@@ -19,3 +19,12 @@ Static Astro site, data in YAML (`data/`), Cloudflare Workers static assets, no 
 
 ## 2026-12-11 · Reuse the amazon.es tracking ID solarbalcon-21
 **Why:** same Associates account, nothing new to set up. This site must be added to the account's website list. Trade-off: earnings are not split per site in the reports; a dedicated tracking ID (e.g. `colchondebebe-21`) would fix that.
+
+## 2026-12-11 · One landing page per cot size
+**Why:** people search by size ("colchón cuna 60x120", "colchón minicuna", "colchón cuna colecho"). Each size gets its own page with unique intro, FAQ (FAQPage JSON-LD), ItemList and breadcrumbs, instead of one long page with anchors.
+
+## 2026-12-11 · Own illustrations instead of product photos
+**Why:** Amazon forbids storing or copying its images without the API (docs/AMAZON.md). Simple SVGs per category make cards scannable without that risk.
+
+## 2026-12-11 · Share images with resvg, not satori
+**Why:** cards are a fixed layout (tag, title, footer), so a hand-written SVG rendered by resvg is enough; satori (used in balcony-solar) adds a dependency for flexbox layout we don't need.

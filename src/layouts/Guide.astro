@@ -2,6 +2,8 @@
 import Base from "./Base.astro";
 import { guide, guides, type GuideSlug } from "../lib/guides";
 import { SITE_NAME } from "../lib/site";
+import { breadcrumbs } from "../lib/seo";
+import { ogImagePath } from "../lib/og";
 
 interface Props {
   slug: GuideSlug;
@@ -9,16 +11,23 @@ interface Props {
 const g = guide(Astro.props.slug);
 const others = guides.filter((o) => o.slug !== g.slug);
 const updated = new Date(g.updated).toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" });
+const site = Astro.site!;
+const org = { "@type": "Organization", name: SITE_NAME, url: site.href };
 const jsonLd = [
   {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: g.title,
     description: g.description,
+    datePublished: g.published,
     dateModified: g.updated,
-    inLanguage: "es",
-    publisher: { "@type": "Organization", name: SITE_NAME },
+    inLanguage: "es-ES",
+    image: new URL(await ogImagePath(Astro.url.pathname), site).href,
+    author: org,
+    publisher: org,
+    mainEntityOfPage: new URL(Astro.url.pathname, site).href,
   },
+  breadcrumbs(site, [{ name: "Guías", href: "/guias/" }, { name: g.title }]),
 ];
 ---
 
@@ -26,6 +35,7 @@ const jsonLd = [
   <article class="guide">
     <p class="crumbs"><a href="/">Inicio</a> › <a href="/guias/">Guías</a></p>
     <h1>{g.title}</h1>
+    <p class="lead">{g.description}</p>
     <p class="note">Actualizado el {updated}. Información general: ante cualquier duda, consulta con tu pediatra.</p>
     <slot />
   </article>
@@ -33,17 +43,15 @@ const jsonLd = [
     <strong>¿Ya sabes la medida?</strong> Encuentra el colchón adecuado en 3 preguntas.
     <a class="btn" href="/">Empezar</a>
   </aside>
-  <section>
+  <section class="others">
     <h2>Otras guías</h2>
-    <ul>{others.map((o) => <li><a href={`/guias/${o.slug}/`}>{o.title}</a></li>)}</ul>
+    <div class="grid">
+      {others.map((o) => <a class="card" href={`/guias/${o.slug}/`}><strong>{o.title}</strong><span>{o.description}</span></a>)}
+    </div>
   </section>
 </Base>
 
 <style>
-  .crumbs {
-    font-size: 0.9rem;
-    color: var(--muted);
-  }
   .guide :global(h2) {
     margin-top: 28px;
   }
@@ -59,6 +67,23 @@ const jsonLd = [
     text-align: left;
     padding: 6px 10px;
     border-bottom: 1px solid var(--border);
+  }
+  .guide {
+    max-width: 720px;
+  }
+  .others {
+    margin-top: 32px;
+  }
+  .others .card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: inherit;
+    text-decoration: none;
+  }
+  .others .card span {
+    color: var(--muted);
+    font-size: 0.92rem;
   }
   .cta {
     display: flex;

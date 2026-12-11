@@ -1,4 +1,5 @@
 ---
+import Illustration from "./Illustration.astro";
 import { amazonRel, amazonUrl, type AmazonConfig } from "../lib/amazon";
 import { features, materials, sizes, type Product } from "../lib/product";
 
@@ -9,42 +10,67 @@ interface Props {
   h?: "h2" | "h3";
 }
 const { product: p, amazon, h: H = "h3" } = Astro.props;
+// At most three chips keep cards scannable; the product page lists everything.
+const chips = [
+  ...p.sizes.slice(0, 1).map((s) => sizes[s].label),
+  ...(p.material ? [materials[p.material]] : []),
+  ...p.features.map((f) => features[f]),
+].slice(0, 3);
 ---
 
 <article class="card product">
+  <div class={`thumb thumb-${p.category}`}><Illustration kind={p.category} size={80} /></div>
   <H><a href={`/producto/${p.id}/`}>{p.name}</a></H>
   <p>{p.summary}</p>
-  <ul class="chips">
-    {p.sizes.map((s) => <li>{sizes[s].label}</li>)}
-    {p.material && <li>{materials[p.material]}</li>}
-    {p.features.map((f) => <li>{features[f]}</li>)}
-  </ul>
-  <a class="btn" href={amazonUrl(p, amazon)} rel={amazonRel} target="_blank">
-    {p.asin ? "Ver en Amazon" : "Ver opciones en Amazon"}
-  </a>
+  <ul class="chips">{chips.map((c) => <li>{c}</li>)}</ul>
+  <div class="actions">
+    <a class="btn btn-sm" href={amazonUrl(p, amazon)} rel={amazonRel} target="_blank">Ver en Amazon <span aria-hidden="true">↗</span></a>
+    <a class="more" href={`/producto/${p.id}/`}>Qué comprobar</a>
+  </div>
 </article>
 
 <style>
   .product {
     display: flex;
     flex-direction: column;
+    gap: 8px;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .product:hover {
+    transform: translateY(-2px);
   }
   .product h2,
   .product h3 {
-    margin: 0 0 6px;
-    font-size: 1.05rem;
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.3;
   }
   .product h2 a,
   .product h3 a {
     color: inherit;
     text-decoration: none;
   }
+  .product h2 a:hover,
+  .product h3 a:hover {
+    color: var(--link);
+  }
   .product p {
     margin: 0;
     flex: 1;
+    font-size: 0.93rem;
+    color: var(--muted);
   }
-  .product .btn {
-    margin-top: 10px;
-    align-self: flex-start;
+  .chips {
+    margin: 0;
+  }
+  .actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .more {
+    font-size: 0.85rem;
   }
 </style>

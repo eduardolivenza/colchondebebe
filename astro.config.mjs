@@ -8,5 +8,6 @@ const site = process.env.SITE_URL || "https://colchondebebe.com";
 export default defineConfig({
   site,
   trailingSlash: "always",
-  integrations: [sitemap({ filter: (page) => !page.includes("/404") })],
+  // Share images (/og/…png) are not pages.
+  integrations: [sitemap({ filter: (page) => !page.includes("/404") && !page.includes("/og/") })],
 });
