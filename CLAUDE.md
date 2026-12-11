@@ -8,8 +8,15 @@ Sister project of `../balcony-solar` (same stack and rules).
 ## Stack and commands
 
 Astro 7 (static), TypeScript 6 (pinned: `astro check` doesn't support TS 7), pnpm.
-`pnpm dev` (http://localhost:4321) · `pnpm check` · `pnpm build` · `pnpm test` (internal links + sitemap on `dist/`, after build).
-Hosting: Cloudflare Workers static assets (`wrangler.jsonc`).
+`pnpm dev` (http://localhost:4321) · `pnpm check` · `pnpm build` · `pnpm test:unit` (`src/lib/*.test.ts`, Node's test runner) · `pnpm test:site` (internal links + sitemap on `dist/`, after build) · `pnpm test` (both) · `pnpm test:live <url>`.
+Hosting: Cloudflare Workers static assets (`wrangler.jsonc`), custom domain colchondebebe.com.
+
+## Git workflow (always)
+
+- Repo: github.com/eduardolivenza/colchondebebe (public). `main` is protected: changes only through a pull request, and the `build` check must pass.
+- Branch (`feat/…`, `fix/…`, `docs/…`), commit, push, open a PR. Rebase-merge only.
+- `.github/workflows/deploy.yml` runs unit tests, `pnpm check`, build and site checks on every PR; after a merge to `main` it deploys to Cloudflare and checks the live site. Run `pnpm test:unit && pnpm check && pnpm build && pnpm test:site` locally before pushing.
+- Merging deploys to production: merge only when the user asks.
 
 ## Layout
 

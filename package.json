@@ -8,7 +8,9 @@
     "build": "astro build --force",
     "preview": "astro preview",
     "check": "astro check",
-    "test": "node scripts/check-site.mjs",
+    "test": "pnpm test:unit && pnpm test:site",
+    "test:unit": "node --test src/lib/*.test.ts",
+    "test:site": "node scripts/check-site.mjs",
     "test:live": "node scripts/check-site.mjs --live"
   },
   "packageManager": "pnpm@12.16.1",
@@ -19,6 +21,7 @@
   "devDependencies": {
     "@astrojs/check": "0.9.12",
     "typescript": "^6.0.3",
-    "wrangler": "4.170.0"
+    "wrangler": "4.170.0",
+    "yaml": "2.9.1"
   }
 }
