@@ -55,7 +55,8 @@ jobs:
 
       - name: Deploy skipped
         if: env.IS_MAIN_PUSH == 'true' && env.HAS_CLOUDFLARE != 'true'
-        run: echo "::notice::Deploy skipped: set CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID secrets."
+        run: |
+          echo "::notice::Deploy skipped: set CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID secrets."
 
       # Smoke test: every sitemap URL on the live site returns 200, unknown URLs 404.
       - name: Check live site
