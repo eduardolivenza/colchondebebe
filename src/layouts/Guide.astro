@@ -1,0 +1,70 @@
+---
+import Base from "./Base.astro";
+import { guide, guides, type GuideSlug } from "../lib/guides";
+import { SITE_NAME } from "../lib/site";
+
+interface Props {
+  slug: GuideSlug;
+}
+const g = guide(Astro.props.slug);
+const others = guides.filter((o) => o.slug !== g.slug);
+const updated = new Date(g.updated).toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" });
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: g.title,
+    description: g.description,
+    dateModified: g.updated,
+    inLanguage: "es",
+    publisher: { "@type": "Organization", name: SITE_NAME },
+  },
+];
+---
+
+<Base title={g.title} description={g.description} jsonLd={jsonLd}>
+  <article class="guide">
+    <p class="crumbs"><a href="/">Inicio</a> › <a href="/guias/">Guías</a></p>
+    <h1>{g.title}</h1>
+    <p class="note">Actualizado el {updated}. Información general: ante cualquier duda, consulta con tu pediatra.</p>
+    <slot />
+  </article>
+  <aside class="band cta">
+    <strong>¿Ya sabes la medida?</strong> Encuentra el colchón adecuado en 3 preguntas.
+    <a class="btn" href="/">Empezar</a>
+  </aside>
+  <section>
+    <h2>Otras guías</h2>
+    <ul>{others.map((o) => <li><a href={`/guias/${o.slug}/`}>{o.title}</a></li>)}</ul>
+  </section>
+</Base>
+
+<style>
+  .crumbs {
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  .guide :global(h2) {
+    margin-top: 28px;
+  }
+  .guide :global(li) {
+    margin-bottom: 6px;
+  }
+  .guide :global(table) {
+    border-collapse: collapse;
+    width: 100%;
+  }
+  .guide :global(th),
+  .guide :global(td) {
+    text-align: left;
+    padding: 6px 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+    align-items: center;
+    margin-top: 32px;
+  }
+</style>

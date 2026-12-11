@@ -1,0 +1,31 @@
+---
+import Base from "../../layouts/Base.astro";
+import { guides } from "../../lib/guides";
+---
+
+<Base title="Guías sobre el colchón y el sueño del bebé" description="Guías prácticas para elegir el colchón de cuna, acertar con la medida y dormir al bebé de forma segura.">
+  <h1>Guías</h1>
+  <div class="grid">
+    {
+      guides.map((g) => (
+        <article class="card">
+          <h2><a href={`/guias/${g.slug}/`}>{g.title}</a></h2>
+          <p>{g.description}</p>
+        </article>
+      ))
+    }
+  </div>
+</Base>
+
+<style>
+  h2 {
+    font-size: 1.1rem;
+    margin: 0 0 6px;
+  }
+  h2 a {
+    color: inherit;
+  }
+  .card p {
+    margin: 0;
+  }
+</style>

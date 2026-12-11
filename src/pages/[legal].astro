@@ -1,0 +1,59 @@
+---
+import Base from "../layouts/Base.astro";
+import OperatorBlock from "../components/OperatorBlock.astro";
+import { getOperator } from "../lib/data";
+
+// Legal notice and privacy policy. Built only when data/operator.yaml has ready: true,
+// so no placeholder is ever published. Keep the privacy text in sync with what the
+// site actually does (no cookies, no analytics).
+export async function getStaticPaths() {
+  return (await getOperator()) ? [{ params: { legal: "aviso-legal" } }, { params: { legal: "privacidad" } }] : [];
+}
+const { legal } = Astro.params;
+const operator = (await getOperator())!;
+---
+
+{legal === "aviso-legal" ? (
+<Base title="Aviso legal" description="Datos del titular de esta web (LSSI-CE, art. 10).">
+  <h1>Aviso legal</h1>
+  <p>En cumplimiento del artículo 10 de la Ley 34/2002 (LSSI-CE), el titular de este sitio web es:</p>
+  <OperatorBlock operator={operator} />
+  <h2>Objeto</h2>
+  <p>
+    Web informativa sobre colchones y productos de descanso para bebés. Contiene enlaces de afiliado a tiendas externas
+    (<a href="/divulgacion/">más información</a>). No vendemos productos: la compra se realiza en la tienda enlazada, con
+    sus propias condiciones.
+  </p>
+  <h2>Responsabilidad</h2>
+  <p>
+    El contenido es informativo y no sustituye el consejo médico. No respondemos del contenido de las webs externas
+    enlazadas ni de los precios, la disponibilidad o las características de los productos, que pueden cambiar.
+  </p>
+</Base>
+) : (
+<Base title="Política de privacidad" description="Qué datos trata esta web: ninguno propio, sin cookies ni analítica.">
+  <h1>Política de privacidad</h1>
+  <h2>Responsable</h2>
+  <OperatorBlock operator={operator} />
+  <h2>Qué datos tratamos</h2>
+  <p>
+    Esta web no usa cookies, ni analítica, ni formularios. Las respuestas del buscador se procesan solo en tu navegador y
+    no se envían a ningún servidor.
+  </p>
+  <h2>Alojamiento</h2>
+  <p>
+    La web se sirve a través de Cloudflare, que procesa datos técnicos de conexión (como la dirección IP) para entregar
+    las páginas y protegerlas frente a abusos.
+  </p>
+  <h2>Enlaces a tiendas</h2>
+  <p>
+    Al hacer clic en un enlace a Amazon.es sales de esta web. Amazon puede usar cookies para atribuir la compra al
+    programa de afiliados; se rige por su propia política de privacidad.
+  </p>
+  <h2>Tus derechos</h2>
+  <p>
+    Puedes escribirnos al correo indicado arriba y reclamar ante la Agencia Española de Protección de Datos
+    (<a href="https://www.aepd.es/" rel="noopener">aepd.es</a>).
+  </p>
+</Base>
+)}

@@ -1,0 +1,50 @@
+---
+import { amazonRel, amazonUrl, type AmazonConfig } from "../lib/amazon";
+import { features, materials, sizes, type Product } from "../lib/product";
+
+interface Props {
+  product: Product;
+  amazon: AmazonConfig;
+  /** Heading level inside the card. */
+  h?: "h2" | "h3";
+}
+const { product: p, amazon, h: H = "h3" } = Astro.props;
+---
+
+<article class="card product">
+  <H><a href={`/producto/${p.id}/`}>{p.name}</a></H>
+  <p>{p.summary}</p>
+  <ul class="chips">
+    {p.sizes.map((s) => <li>{sizes[s].label}</li>)}
+    {p.material && <li>{materials[p.material]}</li>}
+    {p.features.map((f) => <li>{features[f]}</li>)}
+  </ul>
+  <a class="btn" href={amazonUrl(p, amazon)} rel={amazonRel} target="_blank">
+    {p.asin ? "Ver en Amazon" : "Ver opciones en Amazon"}
+  </a>
+</article>
+
+<style>
+  .product {
+    display: flex;
+    flex-direction: column;
+  }
+  .product h2,
+  .product h3 {
+    margin: 0 0 6px;
+    font-size: 1.05rem;
+  }
+  .product h2 a,
+  .product h3 a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .product p {
+    margin: 0;
+    flex: 1;
+  }
+  .product .btn {
+    margin-top: 10px;
+    align-self: flex-start;
+  }
+</style>

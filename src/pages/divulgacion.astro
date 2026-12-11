@@ -1,0 +1,34 @@
+---
+import Base from "../layouts/Base.astro";
+import { getAmazon } from "../lib/data";
+import { AMAZON_NOTICE } from "../lib/site";
+const amazon = await getAmazon();
+---
+
+<Base title="Afiliados y transparencia" description="Cómo se financia esta web, qué son los enlaces de afiliado y cómo elegimos los productos.">
+  <h1>Afiliados y transparencia</h1>
+  <h2>Cómo se financia esta web</h2>
+  <p>
+    Los botones «Ver en Amazon» son enlaces de afiliado. Si compras después de hacer clic, la tienda nos paga una pequeña
+    comisión. Para ti el precio es el mismo.
+  </p>
+  {amazon.joined && <p><strong>{AMAZON_NOTICE}</strong></p>}
+  <h2>Cómo elegimos</h2>
+  <ul>
+    <li>No hemos probado los productos en persona y no publicamos reseñas ni valoraciones.</li>
+    <li>
+      Las recomendaciones salen de criterios de seguridad generales (medida, firmeza, norma UNE-EN 16890) y de las
+      características que declaran los fabricantes. El buscador funciona en tu navegador con reglas fijas, sin enviar tus
+      respuestas a ningún sitio.
+    </li>
+    <li>
+      Muchos enlaces abren una búsqueda en Amazon.es con las características recomendadas, no un producto concreto. Revisa
+      en cada ficha la medida exacta y la norma.
+    </li>
+    <li>No mostramos precios: cambian a menudo y los ves siempre actualizados en la tienda.</li>
+  </ul>
+  <h2>Uso de IA</h2>
+  <p>Los textos se han redactado con ayuda de herramientas de IA y han sido revisados por una persona.</p>
+  <h2>Salud</h2>
+  <p>Esta web ofrece información general y no sustituye el consejo de tu pediatra.</p>
+</Base>

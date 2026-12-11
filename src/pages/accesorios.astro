@@ -1,0 +1,47 @@
+---
+import Base from "../layouts/Base.astro";
+import ProductCard from "../components/ProductCard.astro";
+import { getAmazon, getProducts } from "../lib/data";
+import { categories, type Category } from "../lib/product";
+
+const amazon = await getAmazon();
+const products = await getProducts();
+const groups = (Object.keys(categories) as Category[])
+  .filter((c) => c !== "colchon")
+  .map((c) => ({ c, items: products.filter((p) => p.category === c) }))
+  .filter((g) => g.items.length);
+---
+
+<Base
+  title="Accesorios para el sueño del bebé: protector, sábanas, saco y cuna"
+  description="Lo que necesitas además del colchón: protector impermeable, sábanas bajeras ajustables, saco de dormir, cuna de colecho y vigilabebés."
+>
+  <h1>Todo para el sueño del recién nacido</h1>
+  <p class="muted">
+    Además del colchón: lo básico para la cuna, siguiendo las recomendaciones de sueño seguro (sin almohadas, chichoneras ni
+    mantas sueltas).
+  </p>
+  {
+    groups.map((g) => (
+      <section>
+        <h2>{categories[g.c]}</h2>
+        <div class="grid">
+          {g.items.map((p) => <ProductCard product={p} amazon={amazon} />)}
+        </div>
+      </section>
+    ))
+  }
+  <section class="band">
+    <h2>Lo que mejor no poner en la cuna</h2>
+    <p>
+      Almohadas, edredones, protectores acolchados (chichoneras), peluches y posicionadores. Un saco de dormir sustituye
+      a mantas y edredones. <a href="/guias/sueno-seguro/">Más en la guía de sueño seguro</a>.
+    </p>
+  </section>
+</Base>
+
+<style>
+  section {
+    margin-top: 28px;
+  }
+</style>

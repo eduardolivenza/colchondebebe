@@ -1,0 +1,95 @@
+---
+import Base from "../../layouts/Base.astro";
+import ProductCard from "../../components/ProductCard.astro";
+import { getAmazon, getProducts } from "../../lib/data";
+import { amazonRel, amazonUrl } from "../../lib/amazon";
+import { categories, features, materials, sizes, type Product } from "../../lib/product";
+
+export async function getStaticPaths() {
+  return (await getProducts()).map((product) => ({ params: { id: product.id }, props: { product } }));
+}
+const { product: p } = Astro.props as { product: Product };
+const amazon = await getAmazon();
+const related = (await getProducts())
+  .filter((o) => o.id !== p.id && o.category === p.category && (p.sizes.length === 0 || o.sizes.some((s) => p.sizes.includes(s))))
+  .slice(0, 3);
+const back = p.category === "colchon" ? { href: "/colchones/", label: "Colchones" } : { href: "/accesorios/", label: "Accesorios" };
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Inicio", item: new URL("/", Astro.site).href },
+      { "@type": "ListItem", position: 2, name: back.label, item: new URL(back.href, Astro.site).href },
+      { "@type": "ListItem", position: 3, name: p.name },
+    ],
+  },
+];
+---
+
+<Base title={p.name} description={p.summary} jsonLd={jsonLd}>
+  <p class="crumbs"><a href="/">Inicio</a> › <a href={back.href}>{back.label}</a></p>
+  <h1>{p.name}</h1>
+  <p class="lead">{p.summary}</p>
+
+  <dl class="card specs">
+    <dt>Categoría</dt><dd>{categories[p.category]}</dd>
+    {p.sizes.length > 0 && <><dt>Medidas</dt><dd>{p.sizes.map((s) => `${sizes[s].label} (${sizes[s].fits.toLowerCase()})`).join(" · ")}</dd></>}
+    {p.material && <><dt>Material</dt><dd>{materials[p.material]}</dd></>}
+    {p.features.length > 0 && <><dt>Busca que tenga</dt><dd>{p.features.map((f) => features[f]).join(" · ")}</dd></>}
+  </dl>
+
+  {
+    p.tips.length > 0 && (
+      <section>
+        <h2>Qué comprobar antes de comprar</h2>
+        <ul>{p.tips.map((t) => <li>{t}</li>)}</ul>
+      </section>
+    )
+  }
+
+  <p>
+    <a class="btn" href={amazonUrl(p, amazon)} rel={amazonRel} target="_blank">
+      {p.asin ? "Ver precio en Amazon" : "Ver opciones y precios en Amazon"}
+    </a>
+  </p>
+  <p class="note">
+    {p.asin
+      ? "Enlace a la ficha del producto en Amazon.es. El precio y la disponibilidad pueden cambiar."
+      : "Enlace a una búsqueda en Amazon.es con estas características. Revisa en cada ficha la medida exacta y la norma de seguridad."}
+  </p>
+
+  {
+    related.length > 0 && (
+      <section>
+        <h2>Alternativas</h2>
+        <div class="grid">{related.map((o) => <ProductCard product={o} amazon={amazon} />)}</div>
+      </section>
+    )
+  }
+</Base>
+
+<style>
+  .crumbs {
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  .lead {
+    font-size: 1.1rem;
+    color: var(--muted);
+  }
+  .specs {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 6px 16px;
+  }
+  .specs dt {
+    font-weight: 700;
+  }
+  .specs dd {
+    margin: 0;
+  }
+  section {
+    margin-top: 24px;
+  }
+</style>

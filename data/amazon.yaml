@@ -1,0 +1,11 @@
+# Amazon Afiliados (amazon.es). Rules: docs/AMAZON.md.
+# 1. In Associates Central (the same account as solarbalcon-21) add this website
+#    and create a new tracking ID for it, e.g. colchondebebe-21.
+# 2. Put it in `tag` and set joined: true. The mandatory Amazon notice then appears
+#    in the footer and on /divulgacion/, and every link carries the tag.
+# Using the existing amazon.es tracking ID from balcony-solar (decided 2026-12-11).
+# Sales from both sites show up together in the reports; switch to a dedicated
+# tracking ID (e.g. colchondebebe-21) to tell them apart.
+amazon:
+  joined: true
+  tag: "solarbalcon-21"

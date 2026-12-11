@@ -1,0 +1,14 @@
+// Cloudflare Workers with static assets: serves the Astro build in dist/.
+// No Worker script: the site is fully static.
+// Docs: https://developers.cloudflare.com/workers/static-assets/
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "colchondebebe",
+  "compatibility_date": "2026-11-25",
+  // Add the custom domain once bought, e.g.:
+  // "routes": [{ "pattern": "colchondebebe.com", "custom_domain": true }],
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}

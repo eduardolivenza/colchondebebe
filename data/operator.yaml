@@ -1,0 +1,15 @@
+# Site operator for the legal notice (Impressum / Aviso legal) and privacy policy.
+# Fill in all fields, then set ready: true. Everything here is published on the site
+# and in the public repository. Rules: src/lib/operator.ts.
+operator:
+  ready: true
+  name: "Eduard Olivenza"
+  # businessName: "Trade name (optional)"
+  address:
+     - "Av. Catalunya 19"
+     - "08172, Sant Cugat del Valles"
+     - "Spain"
+  email: "eduardolivenza@gmail.com"
+  nif: "47756172-F"
+  # vatId: "ES… (optional, if you have one)"
+  # register: "Register and number (optional)"

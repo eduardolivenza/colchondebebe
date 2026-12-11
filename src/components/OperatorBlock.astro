@@ -1,0 +1,22 @@
+---
+import type { Operator } from "../lib/operator";
+interface Props {
+  operator: Operator;
+}
+const { operator: o } = Astro.props;
+---
+
+<address class="card">
+  <strong>{o.name}</strong>{o.businessName && <> ({o.businessName})</>}<br />
+  {o.address.map((l) => <>{l}<br /></>)}
+  NIF: {o.nif}<br />
+  {o.vatId && <>NIF-IVA: {o.vatId}<br /></>}
+  {o.register && <>{o.register}<br /></>}
+  Correo: <a href={`mailto:${o.email}`}>{o.email}</a>
+</address>
+
+<style>
+  address {
+    font-style: normal;
+  }
+</style>

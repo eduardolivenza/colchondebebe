@@ -1,0 +1,24 @@
+{
+  "name": "colchondebebe",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build --force",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test": "node scripts/check-site.mjs",
+    "test:live": "node scripts/check-site.mjs --live"
+  },
+  "packageManager": "pnpm@12.16.1",
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.6",
+    "astro": "7.4.14"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "typescript": "^6.0.3",
+    "wrangler": "4.170.0"
+  }
+}
