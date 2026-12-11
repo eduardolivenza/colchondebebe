@@ -1,4 +1,6 @@
-# Checks and builds every push and pull request; deploys main to Cloudflare.
+# Every pull request: unit tests, type check, build, site checks (job "build", required
+# by the branch protection on main). After a merge to main: the same, then deploy to
+# Cloudflare and check the live site.
 #
 # One-time setup in GitHub → Settings → Secrets and variables → Actions:
 #   Secrets:   CLOUDFLARE_API_TOKEN  (token with "Edit Cloudflare Workers" permissions)
@@ -39,10 +41,12 @@ jobs:
           cache: pnpm
 
       - run: pnpm install --frozen-lockfile
+      # Quiz logic, Amazon links, product data and guide registry (src/lib/*.test.ts).
+      - run: pnpm test:unit
       - run: pnpm check
       - run: pnpm build
       # Fails the build on broken internal links or sitemap gaps.
-      - run: pnpm test
+      - run: pnpm test:site
 
       - name: Deploy to Cloudflare
         if: env.IS_MAIN_PUSH == 'true' && env.HAS_CLOUDFLARE == 'true'
