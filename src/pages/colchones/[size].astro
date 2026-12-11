@@ -1,0 +1,96 @@
+---
+import Base from "../../layouts/Base.astro";
+import ProductCard from "../../components/ProductCard.astro";
+import { getAmazon, getProducts } from "../../lib/data";
+import { amazonRel, amazonUrl } from "../../lib/amazon";
+import { materials, sizes, type Size } from "../../lib/product";
+import { sizePages } from "../../lib/size-pages";
+import { breadcrumbs, faqPage, itemList } from "../../lib/seo";
+import { searchQuery } from "../../lib/recommend";
+
+export function getStaticPaths() {
+  return (Object.keys(sizes) as Size[]).map((size) => ({ params: { size } }));
+}
+const size = Astro.params.size as Size;
+const page = sizePages[size];
+const amazon = await getAmazon();
+const products = await getProducts();
+const mattresses = products.filter((p) => p.category === "colchon" && p.sizes.includes(size));
+const accessories = products.filter((p) => p.category !== "colchon" && p.sizes.includes(size));
+const otherSizes = (Object.keys(sizes) as Size[]).filter((s) => s !== size);
+const site = Astro.site!;
+const jsonLd = [
+  breadcrumbs(site, [{ name: "Colchones", href: "/colchones/" }, { name: page.h1 }]),
+  itemList(site, page.h1, mattresses.map((p) => ({ name: p.name, href: `/producto/${p.id}/` }))),
+  faqPage(page.faqs),
+];
+---
+
+<Base title={page.title} description={page.description} jsonLd={jsonLd}>
+  <p class="crumbs"><a href="/">Inicio</a> › <a href="/colchones/">Colchones</a> › {sizes[size].label}</p>
+  <h1>{page.h1}</h1>
+  {page.intro.map((t, i) => <p class={i === 0 ? "lead" : undefined}>{t}</p>)}
+
+  <div class="band quick">
+    <div>
+      <strong>Búsqueda rápida:</strong> todos los colchones {sizes[size].label} desenfundables en Amazon.es
+    </div>
+    <a class="btn btn-sm" href={amazonUrl({ search: searchQuery({ size, material: "any", priorities: ["desenfundable"] }) }, amazon)} rel={amazonRel} target="_blank">
+      Ver en Amazon <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+
+  <section>
+    <h2>Tipos de colchón {sizes[size].label}</h2>
+    <div class="grid">{mattresses.map((p) => <ProductCard product={p} amazon={amazon} />)}</div>
+  </section>
+
+  <section>
+    <h2>Qué comprobar antes de comprar</h2>
+    <ul class="checks">
+      <li><strong>Medida exacta</strong> de la cuna, sin huecos.</li>
+      <li><strong>Firme y plano</strong>: al presionar no se hunde ni queda marcado.</li>
+      <li>Norma <strong>UNE-EN 16890</strong> indicada en la ficha.</li>
+      <li><strong>Funda desenfundable</strong> y lavable.</li>
+      <li>Materiales: {mattresses.map((p) => p.material && materials[p.material]).filter((m, i, a) => m && a.indexOf(m) === i).join(", ").toLowerCase()}. <a href="/guias/como-elegir-colchon-bebe/">Comparativa de materiales</a>.</li>
+    </ul>
+  </section>
+
+  {
+    accessories.length > 0 && (
+      <section>
+        <h2>Para completar la cuna</h2>
+        <div class="grid">{accessories.map((p) => <ProductCard product={p} amazon={amazon} />)}</div>
+      </section>
+    )
+  }
+
+  <section class="faq">
+    <h2>Preguntas frecuentes</h2>
+    {page.faqs.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+  </section>
+
+  <section>
+    <h2>Otras medidas</h2>
+    <nav class="tiles" aria-label="Otras medidas">
+      {otherSizes.map((s) => <a class="tile" href={`/colchones/${s}/`}><strong>{sizes[s].label}</strong><span>{sizes[s].fits}</span></a>)}
+    </nav>
+  </section>
+</Base>
+
+<style>
+  section {
+    margin-top: 32px;
+  }
+  .quick {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 16px;
+  }
+  .checks li {
+    margin-bottom: 6px;
+  }
+</style>

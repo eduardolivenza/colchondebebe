@@ -73,6 +73,11 @@ const exists = (path) => {
 };
 for (const page of pages) {
   const html = readFileSync(page, "utf8");
+  // Share image: must be one we built.
+  const og = html.match(/<meta property="og:image" content="([^"]+)"/)?.[1];
+  if (!relative(dist, page).startsWith("404") && (!og || !exists(new URL(og).pathname))) {
+    errors.push(`${relative(dist, page)}: og:image ${og ?? "missing"} not built`);
+  }
   for (const [, href] of html.matchAll(/href="([^"]+)"/g)) {
     if (!href.startsWith("/") || href.startsWith("//")) continue;
     if (!exists(href)) errors.push(`${relative(dist, page)}: broken link ${href}`);
@@ -89,4 +94,4 @@ if (errors.length) {
   console.error(errors.join("\n"));
   process.exit(1);
 }
-console.log(`OK: ${pages.length} pages, internal links and sitemap fine.`);
+console.log(`OK: ${pages.length} pages, internal links, share images and sitemap fine.`);

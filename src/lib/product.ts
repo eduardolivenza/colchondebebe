@@ -18,8 +18,8 @@ export const sizes = {
   "60x120": { label: "60 × 120 cm", fits: "Cuna estándar" },
   "70x140": { label: "70 × 140 cm", fits: "Cuna convertible en cama" },
   "50x80": { label: "50 × 80 cm", fits: "Minicuna" },
-  "50x90": { label: "50 × 90 cm", fits: "Cuna de colecho / minicuna grande" },
-  moises: { label: "Moisés o capazo", fits: "Moisés, capazo o cesto (mide el tuyo)" },
+  "50x90": { label: "50 × 90 cm", fits: "Cuna de colecho" },
+  moises: { label: "Medida variable", fits: "Moisés o capazo" },
 } as const;
 export type Size = keyof typeof sizes;
 

@@ -1,0 +1,72 @@
+---
+// Our own flat illustrations, one per category (Amazon images can't be copied or
+// cached, docs/AMAZON.md). Decorative: aria-hidden, the text next to it says what it is.
+import type { Category } from "../lib/product";
+
+interface Props {
+  kind: Category;
+  size?: number;
+}
+const { kind, size = 72 } = Astro.props;
+---
+
+<svg class={`ill ill-${kind}`} viewBox="0 0 64 64" width={size} height={size} aria-hidden="true">
+  {
+    kind === "colchon" && (
+      <>
+        <rect x="6" y="24" width="52" height="20" rx="6" fill="#fff" stroke="#3f8aa3" stroke-width="2.5" />
+        <path d="M6 30h52" stroke="#3f8aa3" stroke-width="2" />
+        <path d="M18 34v6M32 34v6M46 34v6" stroke="#7fb7c9" stroke-width="2" stroke-linecap="round" />
+        <path d="M44 14a6 6 0 1 0 6 7 4.5 4.5 0 0 1-6-7z" fill="#f2c14e" />
+      </>
+    )
+  }
+  {
+    kind === "protector" && (
+      <>
+        <rect x="6" y="30" width="52" height="16" rx="5" fill="#fff" stroke="#3f8aa3" stroke-width="2.5" />
+        <path d="M32 8c-6 8-9 12-9 16a9 9 0 0 0 18 0c0-4-3-8-9-16z" fill="#7fb7c9" />
+        <path d="M27 40l4 4 7-8" fill="none" stroke="#2f7d4f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      </>
+    )
+  }
+  {
+    kind === "sabanas" && (
+      <>
+        <rect x="10" y="36" width="44" height="10" rx="3" fill="#f6d6d6" stroke="#c98b8b" stroke-width="2" />
+        <rect x="12" y="26" width="40" height="10" rx="3" fill="#dcedf2" stroke="#3f8aa3" stroke-width="2" />
+        <rect x="14" y="16" width="36" height="10" rx="3" fill="#fff4cf" stroke="#d4a72c" stroke-width="2" />
+      </>
+    )
+  }
+  {
+    kind === "saco" && (
+      <>
+        <circle cx="32" cy="14" r="7" fill="#ffe3c7" stroke="#c98b5b" stroke-width="2" />
+        <path d="M20 26c0-4 5-6 12-6s12 2 12 6v20c0 7-5 12-12 12s-12-5-12-12z" fill="#dcedf2" stroke="#3f8aa3" stroke-width="2.5" />
+        <path d="M32 24v26" stroke="#3f8aa3" stroke-width="2" stroke-dasharray="3 3" />
+      </>
+    )
+  }
+  {
+    kind === "cuna" && (
+      <>
+        <path d="M10 16v34M54 16v34" stroke="#3f8aa3" stroke-width="3" stroke-linecap="round" />
+        <path d="M10 24h44M10 44h44" stroke="#3f8aa3" stroke-width="2.5" />
+        <path d="M19 24v20M28 24v20M37 24v20M46 24v20" stroke="#7fb7c9" stroke-width="2" />
+        <rect x="12" y="38" width="40" height="6" rx="2" fill="#fff" stroke="#3f8aa3" stroke-width="1.5" />
+      </>
+    )
+  }
+  {
+    kind === "descanso" && (
+      <>
+        <rect x="14" y="22" width="36" height="28" rx="6" fill="#fff" stroke="#3f8aa3" stroke-width="2.5" />
+        <circle cx="32" cy="36" r="8" fill="#dcedf2" stroke="#3f8aa3" stroke-width="2.5" />
+        <circle cx="32" cy="36" r="3" fill="#3f8aa3" />
+        <path d="M24 22l4-8h8l4 8" fill="none" stroke="#3f8aa3" stroke-width="2.5" stroke-linejoin="round" />
+        <circle cx="44" cy="28" r="2" fill="#f2c14e" />
+      </>
+    )
+  }
+</svg>

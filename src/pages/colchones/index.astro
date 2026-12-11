@@ -1,0 +1,69 @@
+---
+import Base from "../../layouts/Base.astro";
+import ProductCard from "../../components/ProductCard.astro";
+import { getAmazon, getProducts } from "../../lib/data";
+import { sizes, type Size } from "../../lib/product";
+import { breadcrumbs } from "../../lib/seo";
+
+const amazon = await getAmazon();
+const mattresses = (await getProducts()).filter((p) => p.category === "colchon");
+const bySize = (Object.keys(sizes) as Size[])
+  .map((s) => ({ size: s, items: mattresses.filter((p) => p.sizes.includes(s)) }))
+  .filter((g) => g.items.length);
+const site = Astro.site!;
+---
+
+<Base
+  title="Colchones de cuna por medida: 60x120, 70x140, minicuna y colecho"
+  description="Tipos de colchón para cuna, cuna convertible, minicuna, cuna de colecho y moisés, ordenados por medida, con qué comprobar antes de comprar."
+  jsonLd={[breadcrumbs(site, [{ name: "Colchones" }])]}
+>
+  <p class="crumbs"><a href="/">Inicio</a> › Colchones</p>
+  <h1>Colchones de bebé por medida</h1>
+  <p class="lead">
+    Lo primero es la medida: el colchón tiene que encajar en la cuna sin dejar huecos. Elige la tuya y compara tipos.
+    ¿Dudas? Usa el <a href="/">buscador de 3 preguntas</a>.
+  </p>
+  <nav class="tiles" aria-label="Medidas">
+    {
+      bySize.map((g) => (
+        <a class="tile" href={`/colchones/${g.size}/`}>
+          <strong>{sizes[g.size].label}</strong>
+          <span>{sizes[g.size].fits}</span>
+        </a>
+      ))
+    }
+  </nav>
+  {
+    bySize.map((g) => (
+      <section id={g.size}>
+        <div class="head">
+          <h2>
+            {sizes[g.size].label} <span class="muted">· {sizes[g.size].fits}</span>
+          </h2>
+          <a href={`/colchones/${g.size}/`}>Guía de esta medida →</a>
+        </div>
+        <div class="grid">
+          {g.items.map((p) => <ProductCard product={p} amazon={amazon} />)}
+        </div>
+      </section>
+    ))
+  }
+</Base>
+
+<style>
+  section {
+    margin-top: 36px;
+  }
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 4px 16px;
+  }
+  h2 .muted {
+    font-weight: 400;
+    font-size: 1rem;
+  }
+</style>

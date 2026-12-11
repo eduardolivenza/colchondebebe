@@ -31,7 +31,11 @@ Hosting: Cloudflare Workers static assets (`wrangler.jsonc`), custom domain colc
 | `src/lib/site.ts` | Site name, nav, mandatory Amazon sentence |
 | `src/layouts/Base.astro`, `Guide.astro` | Page shell (header, footer with disclosure, styles), guide shell |
 | `src/pages/index.astro` | Home + quiz |
-| `src/pages/colchones.astro`, `accesorios.astro`, `producto/[id].astro` | Listings and product pages, generated from the YAML |
+| `src/pages/colchones/index.astro`, `colchones/[size].astro` | Mattresses by size, and one landing page per size (`/colchones/60x120/`…), text in `src/lib/size-pages.ts` |
+| `src/pages/accesorios.astro`, `producto/[id].astro` | Accessories and one page per catalogue entry, generated from the YAML |
+| `src/components/ProductCard.astro`, `Illustration.astro` | Product card (max 3 chips); our own SVG illustrations per category (no Amazon images) |
+| `src/lib/seo.ts` | JSON-LD helpers: Organization, WebSite, BreadcrumbList, FAQPage, ItemList. Never Product/Review/AggregateRating |
+| `src/lib/og.ts`, `src/pages/og/[...slug].png.ts` | Share images (1200×630) per page, rendered at build with resvg + DejaVu (`src/assets/fonts`). New page types need a card in `ogCards()`; `pnpm test:site` fails if a page's og:image is missing |
 | `src/pages/[legal].astro` | Legal notice + privacy |
 
 ## Rules

@@ -1,6 +1,7 @@
 ---
 import { getAmazon, getOperator } from "../lib/data";
 import { AMAZON_NOTICE, SITE_NAME, nav } from "../lib/site";
+import { ogImagePath } from "../lib/og";
 
 interface Props {
   title: string;
@@ -15,6 +16,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const amazon = await getAmazon();
 const hasLegalPages = (await getOperator()) !== null;
 const fullTitle = Astro.url.pathname === "/" ? title : `${title} · ${SITE_NAME}`;
+const ogImage = new URL(await ogImagePath(Astro.url.pathname), Astro.site).href;
+// Highlight the section the page belongs to (e.g. /colchones/60x120/ → Colchones).
+const current = (href: string) =>
+  href === "/" ? Astro.url.pathname === "/" : Astro.url.pathname.startsWith(href);
 ---
 
 <!doctype html>
@@ -27,29 +32,37 @@ const fullTitle = Astro.url.pathname === "/" ? title : `${title} · ${SITE_NAME}
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#fbf8f3" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#141a1f" media="(prefers-color-scheme: dark)" />
     <meta property="og:type" content={Astro.url.pathname === "/" ? "website" : "article"} />
     <meta property="og:site_name" content={SITE_NAME} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content="es_ES" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={title} />
+    <meta name="twitter:card" content="summary_large_image" />
     {jsonLd.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d).replace(/</g, "\\u003c")} />)}
   </head>
   <body>
-    <header>
-      <a href="/" class="brand"><img src="/favicon.svg" alt="" width="34" height="34" />{SITE_NAME}</a>
-      <nav>
-        {nav.map((n) => <a href={n.href} aria-current={Astro.url.pathname === n.href ? "page" : undefined}>{n.label}</a>)}
-      </nav>
-    </header>
+    <div class="topbar">
+      <header>
+        <a href="/" class="brand"><img src="/favicon.svg" alt="" width="34" height="34" />{SITE_NAME}</a>
+        <nav aria-label="Principal">
+          {nav.map((n) => <a href={n.href} aria-current={current(n.href) ? "page" : undefined}>{n.label}</a>)}
+        </nav>
+      </header>
+    </div>
     <main>
       <slot />
     </main>
     <footer>
       <p>
         Algunos enlaces de esta web son enlaces de afiliado: si compras a través de ellos, recibimos una pequeña comisión sin
-        coste extra para ti. {amazon.joined && AMAZON_NOTICE}
-        <a href="/divulgacion/">Más información</a>.
+        coste extra para ti. {amazon.joined && `${AMAZON_NOTICE} `}<a href="/divulgacion/">Más información</a>.
       </p>
       <p>
         No vendemos productos ni los hemos probado: las recomendaciones se basan en criterios de seguridad y en las
@@ -123,12 +136,22 @@ const fullTitle = Astro.url.pathname === "/" ? title : `${title} · ${SITE_NAME}
     margin: 0 auto;
     padding: 16px;
   }
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
   header {
     display: flex;
     flex-wrap: wrap;
     gap: 8px 16px;
     justify-content: space-between;
     align-items: center;
+    padding-top: 10px;
+    padding-bottom: 10px;
   }
   header a {
     color: inherit;
@@ -141,18 +164,58 @@ const fullTitle = Astro.url.pathname === "/" ? title : `${title} · ${SITE_NAME}
     font-weight: 800;
     font-size: 1.1rem;
   }
-  nav {
+  header nav {
     display: flex;
-    flex-wrap: wrap;
-    gap: 4px 16px;
+    gap: 4px;
   }
-  nav a {
-    font-weight: 500;
+  header nav a {
+    font-weight: 600;
+    font-size: 0.95rem;
     white-space: nowrap;
+    padding: 6px 12px;
+    border-radius: 999px;
   }
-  nav a:hover,
-  nav a[aria-current="page"] {
+  header nav a:hover {
     color: var(--link);
+  }
+  header nav a[aria-current="page"] {
+    background: var(--accent-soft);
+    color: var(--link);
+  }
+  /* Narrow screens: one row that scrolls sideways instead of wrapping. */
+  @media (max-width: 640px) {
+    header {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    header nav {
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin: 0 -16px;
+      padding: 0 12px;
+    }
+  }
+  :focus-visible {
+    outline: 3px solid var(--accent-strong);
+    outline-offset: 2px;
+  }
+  h1 {
+    font-size: clamp(1.75rem, 4.5vw, 2.6rem);
+  }
+  .lead {
+    font-size: 1.1rem;
+    color: var(--muted);
+  }
+  .crumbs {
+    font-size: 0.88rem;
+    color: var(--muted);
+    margin: 8px 0 0;
+  }
+  .crumbs a {
+    color: inherit;
+  }
+  section {
+    scroll-margin-top: 80px;
   }
   footer {
     color: var(--muted);
@@ -178,7 +241,74 @@ const fullTitle = Astro.url.pathname === "/" ? title : `${title} · ${SITE_NAME}
     text-decoration: none;
   }
   .btn:hover {
-    filter: brightness(1.1);
+    filter: brightness(1.12);
+  }
+  .btn-sm {
+    padding: 7px 14px;
+    font-size: 0.9rem;
+    white-space: nowrap;
+  }
+  .thumb {
+    display: grid;
+    place-items: center;
+    height: 96px;
+    border-radius: 12px;
+    background: var(--accent-soft);
+  }
+  .thumb-protector,
+  .thumb-descanso {
+    background: var(--bg-band);
+  }
+  .thumb-sabanas,
+  .thumb-saco {
+    background: var(--pink);
+  }
+  .thumb-cuna {
+    background: #fff4cf;
+  }
+  @media (prefers-color-scheme: dark) {
+    .thumb-cuna {
+      background: #3a3420;
+    }
+  }
+  .faq details {
+    border-bottom: 1px solid var(--border);
+    padding: 12px 0;
+  }
+  .faq summary {
+    cursor: pointer;
+    font-weight: 700;
+  }
+  .faq details p {
+    margin: 8px 0 0;
+    color: var(--muted);
+  }
+  .tiles {
+    display: grid;
+    gap: 12px;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  }
+  .tile {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    color: inherit;
+    text-decoration: none;
+  }
+  .tile strong {
+    font-size: 1.05rem;
+  }
+  .tile span {
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .tile:hover {
+    border-color: var(--accent-strong);
   }
   @media (prefers-color-scheme: dark) {
     .btn {
@@ -195,7 +325,7 @@ const fullTitle = Astro.url.pathname === "/" ? title : `${title} · ${SITE_NAME}
   .grid {
     display: grid;
     gap: 16px;
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
   }
   .chips {
     display: flex;
