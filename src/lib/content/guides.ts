@@ -52,6 +52,14 @@ export const guides = [
     updated: "2026-12-11",
   },
   {
+    slug: "chichoneras-cuna",
+    topic: "sueno",
+    title: "Chichoneras: por qué no ponerlas en la cuna",
+    description: "Por qué los pediatras desaconsejan las chichoneras y protectores de cuna, qué pasa con los de rejilla y qué poner en la cuna en su lugar.",
+    published: "2026-12-14",
+    updated: "2026-12-14",
+  },
+  {
     slug: "saco-de-dormir-tog",
     topic: "sueno",
     title: "Saco de dormir para bebé: qué TOG elegir",

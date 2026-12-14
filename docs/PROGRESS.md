@@ -43,6 +43,10 @@
 - `/calculadora-tog/`: room temperature → in the recommended 16–20 °C range or not (NHS, Lullaby Trust) and the matching rows of Love to Dream's chart, shown as an example (no official chart exists). Logic in `src/lib/tog.ts` with tests; FAQ, sources, `<noscript>`, share card.
 - Linked from the home page, the sleeping-bag guide (and its sources). Tried in headless Chrome at 390 px: 19, 25,5, 30 °C and invalid input give the expected text; no horizontal overflow.
 
+## 2026-12-14 · SEO phase 2: chichoneras guide
+- `/guias/chichoneras-cuna/`: why not to use cot bumpers (asphyxia, entrapment, climbing), bars spacing instead, mesh bumpers (not banned in the US but not needed), the US ban since 2022 vs no ban found in Spain, what to put in the cot. Sources read verbatim: AAP HealthyChildren (es), CPSC, Lullaby Trust, NHS, CDC (es), OCU (2010), Comunidad de Madrid.
+- Linked from /accesorios/, sueño seguro, the checklist and mattress product pages. Checked at 390 px.
+
 ## Next
 1. Add colchondebebe.com to the Associates website list (tag `solarbalcon-21` is set) and to Google Search Console (submit the sitemap).
 2. Pin verified products (`asin`) for the most common sizes (60×120, 70×140).
