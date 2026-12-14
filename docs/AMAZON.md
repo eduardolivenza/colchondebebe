@@ -4,7 +4,7 @@ Rules copied from balcony-solar `docs/AFFILIATE-PROGRAMS.md` (official pages rea
 
 | Rule | What it means here |
 |---|---|
-| Mandatory sentence, clearly visible (Acuerdo Operativo cl. 5) | `AMAZON_NOTICE` in `src/lib/site.ts`, shown in the footer and on `/divulgacion/` once `data/amazon.yaml` has `joined: true` |
+| Mandatory sentence, clearly visible (Acuerdo Operativo cl. 5) | `AMAZON_NOTICE` in `src/lib/content/site.ts`, shown in the footer and on `/divulgacion/` once `data/amazon.yaml` has `joined: true` |
 | Prices and availability only via Amazon links or the Creators API | No price field exists in the product schema. Never type a price into a page |
 | No star ratings or customer reviews unless from the API | Not in the schema; JSON-LD must never contain `aggregateRating` / `review` |
 | No stored or copied Amazon images | No images yet; use our own illustrations or the API later |

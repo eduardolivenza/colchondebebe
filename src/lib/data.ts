@@ -2,9 +2,9 @@
 // browser needs as embedded JSON.
 import { getCollection } from "astro:content";
 import type { AmazonConfig } from "./amazon";
-import type { Operator } from "./operator";
-import type { Product } from "./product";
-import type { ChecklistSection } from "./checklist";
+import type { Operator } from "./schemas/operator";
+import type { Product } from "./schemas/product";
+import type { ChecklistSection } from "./schemas/checklist";
 
 export async function getProducts(): Promise<Product[]> {
   return (await getCollection("products"))

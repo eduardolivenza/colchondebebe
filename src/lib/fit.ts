@@ -6,7 +6,7 @@
 // inside of the cot is the ideal; up to MAX_GAP cm of play per dimension is usually
 // fine (the practical "two fingers" rule); more leaves a gap where a baby can get
 // trapped. A mattress up to TIGHT cm bigger usually still goes in by compressing it.
-import type { Size } from "./product";
+import type { Size } from "./schemas/product";
 
 export const MAX_GAP = 3;
 export const TIGHT = 1;

@@ -4,9 +4,9 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { parse } from "yaml";
-import { productSchema, sizes, type Size } from "./product.ts";
-import { guides } from "./guides.ts";
-import { checklistSectionSchema } from "./checklist.ts";
+import { productSchema, sizes, type Size } from "./schemas/product.ts";
+import { guides } from "./content/guides.ts";
+import { checklistSectionSchema } from "./schemas/checklist.ts";
 
 const root = new URL("../../", import.meta.url);
 const productDir = new URL("data/products/", root);

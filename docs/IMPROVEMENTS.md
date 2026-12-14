@@ -31,14 +31,14 @@ each section. Effort: S (< 1 h), M (a session), L (several sessions). Move items
 |---|---|---|---|---|
 | A10 | **`test:site` can't catch a missing share card.** `ogImagePath()` silently falls back to the home card, which always exists, so a new page without an `ogCards()` entry passes (CLAUDE.md says the test would fail) | New pages get the generic image unnoticed | Make the fallback explicit only for 404; have `check-site.mjs` fail when a non-home page uses `/og/index.png`, or have `ogImagePath` throw in build | S |
 | A11 | **Several registries must be kept in sync by hand** (`guides.ts`, `ogCards()`, `nav`, `sizes` / `sizePages` / `sizeWords` / `standardSizes`) | Easy to forget one when adding a page or size | Tests: every `sizes` key has a `sizePages`, `sizeWords` and `standardSizes` entry; every built page has its own og card (A10). Long term, derive OG cards from page frontmatter | S |
-| A12 | **Large single files**: `index.astro` (441 lines: markup, CSS, quiz rendering), `Base.astro` (359 lines, all global CSS) | Hard to review and change safely | Extract `Quiz.astro` + `quiz-render.ts`; move global CSS to `src/styles/global.css` | M |
+| A12 | ~~Large single files: `index.astro` (441 lines), `Base.astro` (359 lines)~~ **Done 2026-12-14:** quiz in `components/Quiz.astro`, global CSS in `src/styles/global.css`, `src/lib` split into `schemas/` and `content/`. Still big: `medidor-cuna.astro` (251), `lista-recien-nacido.astro` (246) | Hard to review and change safely | Same pattern for the measurer and checklist when they next change | S |
 | A13 | **No browser tests.** Quiz, measurer and checklist DOM code is untested (only their pure logic is) | A selector or markup change can break a tool with CI green | A few Playwright smoke tests (answer quiz → cards with tagged Amazon links; measurer 60×120 → "exacto"; tick + reload keeps tick) | M |
-| A14 | **No JS fallback** (`<noscript>`) for the quiz and measurer | Rare, but a blank tool looks broken | A one-line `<noscript>` pointing to `/colchones/` and the size guide | S |
+| A14 | **No JS fallback** (`<noscript>`) for the measurer (quiz done 2026-12-14) | Rare, but a blank tool looks broken | A one-line `<noscript>` pointing to `/colchones/` and the size guide | S |
 | A15 | **No security headers** (`public/_headers` missing): no CSP, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy` | Cheap hardening, small trust/SEO signal | Add `public/_headers` (Cloudflare static assets supports it); CSP `default-src 'self'` with JSON-LD allowed | S |
 | A16 | `www.colchondebebe.com` not attached (noted in `wrangler.jsonc`) | Visitors typing www get an error | Redirect rule www → apex in Cloudflare | S |
 | A17 | No dependency update automation; pins are exact (astro, wrangler, resvg) | Security fixes arrive only when someone remembers | Dependabot or Renovate weekly, grouped, CI gates them | S |
-| A18 | Leftovers from balcony-solar: `operator.ts` comments mention Germany's § 5 DDG and DE/AT readers; `operator.yaml` says "Impressum" | Confusing; the site is Spain-only | Reword to LSSI only | S |
-| A19 | Untracked screenshots (`*.png`) in the repo root | Risk of committing them by accident | Move to a scratch folder or add `/*.png` to `.gitignore` | S |
+| A18 | ~~Leftovers from balcony-solar: German law refs in `operator.ts`, "Impressum" in `operator.yaml`~~ **Done 2026-12-14** | Confusing; the site is Spain-only | Reword to LSSI only | S |
+| A19 | ~~Untracked screenshots in the repo root~~ **Done 2026-12-14:** deleted, `/*.png` ignored | | | |
 | A20 | Operator's NIF and home address are in a public repo (needed on `/aviso-legal/` by LSSI, but the repo also keeps history) | Personal data exposure is wider than the site itself | Acceptable trade-off if intentional; otherwise consider a business/coworking address. Record the choice in DECISIONS | S |
 
 ### UX
@@ -75,7 +75,7 @@ Grouped by goal; the first three groups are where the traffic and revenue are.
 
 ### 4. Engineering health
 1. Fix A10–A11 (registry tests), then A13 (Playwright smoke), A15–A17 (headers, www, Renovate).
-2. Split `index.astro` / `Base.astro` (A12).
+2. Split the measurer and checklist pages like the quiz (A12).
 3. Lighthouse budget in CI (performance, accessibility ≥ 95) to protect the light, static pages.
 
 ### 5. Longer term (needs a decision first)

@@ -22,6 +22,11 @@
 - Project skills in `.claude/skills/`: dev-server, add-product, pin-asin, write-guide-page, add-page, edit-checklist, session-log.
 - Docs only; no code changed.
 
+## 2026-12-14 · Project structure
+- `src/lib/` split into `schemas/` (product, checklist, operator) and `content/` (site, guides, size-pages); logic stays at the top level.
+- Home quiz moved to `src/components/Quiz.astro` (with a `<noscript>` fallback); global CSS moved from `Base.astro` to `src/styles/global.css`.
+- Removed balcony-solar leftovers (German law refs in the operator schema); root screenshots deleted and `/*.png` ignored.
+
 ## Next
 1. Add colchondebebe.com to the Associates website list (tag `solarbalcon-21` is set) and to Google Search Console (submit the sitemap).
 2. Pin verified products (`asin`) for the most common sizes (60×120, 70×140).

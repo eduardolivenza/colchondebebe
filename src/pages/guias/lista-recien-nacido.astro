@@ -2,7 +2,7 @@
 import Guide from "../../layouts/Guide.astro";
 import { getAmazon, getChecklist, getProducts } from "../../lib/data";
 import { amazonRel, amazonUrl } from "../../lib/amazon";
-import type { ChecklistItem } from "../../lib/checklist";
+import type { ChecklistItem } from "../../lib/schemas/checklist";
 
 const amazon = await getAmazon();
 const sections = await getChecklist();

@@ -1,7 +1,7 @@
 // Text for the landing page of each cot size (/colchones/<size>/), aimed at searches
 // such as "colchón cuna 60x120". General advice only; no product claims.
-import type { Size } from "./product";
-import type { Faq } from "./seo";
+import type { Size } from "../schemas/product";
+import type { Faq } from "../seo";
 
 export interface SizePage {
   title: string;

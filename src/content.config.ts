@@ -1,9 +1,9 @@
 import { defineCollection } from "astro:content";
 import { z } from "astro/zod";
 import { file, glob } from "astro/loaders";
-import { productSchema } from "./lib/product";
-import { operatorSchema } from "./lib/operator";
-import { checklistSectionSchema } from "./lib/checklist";
+import { productSchema } from "./lib/schemas/product";
+import { operatorSchema } from "./lib/schemas/operator";
+import { checklistSectionSchema } from "./lib/schemas/checklist";
 
 // Data lives outside src/ in data/ (data separate from code):
 // - data/products/*.yaml: one file per product (file name = id)
