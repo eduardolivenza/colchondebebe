@@ -27,10 +27,17 @@
 - Home quiz moved to `src/components/Quiz.astro` (with a `<noscript>` fallback); global CSS moved from `Base.astro` to `src/styles/global.css`.
 - Removed balcony-solar leftovers (German law refs in the operator schema); root screenshots deleted and `/*.png` ignored.
 
+## 2026-12-14 · Guide sources and SEO plan
+- "Fuentes" added to the 4 guides without them (como-elegir, medidas, saco TOG, lista): NHS, Comunidad de Madrid (cots), Lullaby Trust, Love to Dream (TOG chart), DGT. `updated` bumped for those 4.
+- Corrections from the sources: gap "más de dos dedos" → "más de 3 cm (unos dos dedos)"; TOG table now follows a named manufacturer chart (0,2 TOG at 24–27 °C, new 18–22 °C row, no unsourced > 27 °C row) and says there's no official table; room 16–20 °C added; sleeping bag size by weight/height; checklist bath note no longer gives an unsourced 37 °C.
+- Not verified (pages unreadable by our tools): AEP enfamilia (403), EUR-Lex / UNE for EN 16890 and EN 1130. Comment in `como-elegir-colchon-bebe.astro`.
+- `docs/SEO-PLAN.md`: audit of the build and a phased plan.
+
 ## Next
 1. Add colchondebebe.com to the Associates website list (tag `solarbalcon-21` is set) and to Google Search Console (submit the sitemap).
 2. Pin verified products (`asin`) for the most common sizes (60×120, 70×140).
 3. Compatibility pages per popular cot / co-sleeper model (sizes from manufacturer sources only).
 4. TOG calculator; more guides (cuándo cambiar el colchón, cuna de viaje, protector, chichoneras, temperatura habitación).
 5. "Quiénes somos y cómo elegimos" page; Pinterest pins for the checklist.
-6. Add sources to the four guides without them and fix the share-image check (`docs/IMPROVEMENTS.md` A1, A10).
+6. Fix the share-image check (`docs/IMPROVEMENTS.md` A10). Verify EN 16890 / EN 1130 and AEP's gap figure in a browser.
+7. SEO plan phase 0 (Search Console, www redirect) and phase 1 (`docs/SEO-PLAN.md`).
