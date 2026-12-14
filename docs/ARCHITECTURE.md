@@ -75,6 +75,7 @@ registries) and, at the top level, logic and helpers. Tests sit next to the top-
 | `amazon.ts` | build + browser | `amazonUrl({asin?, search?}, cfg)`, `amazonRel` |
 | `recommend.ts` | browser (quiz) | `searchQuery()`, `rankMattresses()`, `accessoriesFor()` |
 | `fit.ts` | browser (measurer) | `findMattress(a, b)` with `MAX_GAP` / `TIGHT` thresholds |
+| `tog.ts` | browser (TOG calculator) | `togFor(temp)`, `ROOM_MIN`/`ROOM_MAX`, `exampleChart` (sources in the file) |
 | `seo.ts` | build | JSON-LD builders |
 | `og.ts` | build (Node) | Card list `ogCards()`, SVG → PNG `renderOg()` |
 | `content/guides.ts`, `content/size-pages.ts`, `content/site.ts` | build | Content registries and site-wide text |
@@ -149,6 +150,7 @@ erDiagram
 | `/producto/<id>/` | `producto/[id].astro` | One page per catalogue entry: buy box, what to check, related |
 | `/accesorios/` | `accesorios.astro` | Non-mattress categories |
 | `/medidor-cuna/` | `medidor-cuna.astro` + `fit.ts` | Cot measurer (browser), drawing to scale |
+| `/calculadora-tog/` | `calculadora-tog.astro` + `tog.ts` | TOG calculator (browser): room temperature vs 16–20 °C and example chart rows |
 | `/guias/` and `/guias/<slug>/` | `guias/*.astro` + `content/guides.ts` + `Guide.astro` | Articles (Article JSON-LD), incl. the newborn checklist |
 | `/divulgacion/` | `divulgacion.astro` | Affiliate disclosure, Amazon sentence |
 | `/aviso-legal/`, `/privacidad/` | `[legal].astro` | Built only when `operator.ready: true` |

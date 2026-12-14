@@ -39,6 +39,10 @@
 - `/guias/` grouped by topic with intro and breadcrumbs. Sitemap `lastmod` for guides. Share cards for /divulgacion/, /aviso-legal/, /privacidad/.
 - `test:site` now enforces title, description, one H1, canonical, own share image, no forbidden JSON-LD, noindex out of the sitemap (negative-tested by breaking a built page).
 
+## 2026-12-14 · SEO phase 2: TOG calculator
+- `/calculadora-tog/`: room temperature → in the recommended 16–20 °C range or not (NHS, Lullaby Trust) and the matching rows of Love to Dream's chart, shown as an example (no official chart exists). Logic in `src/lib/tog.ts` with tests; FAQ, sources, `<noscript>`, share card.
+- Linked from the home page, the sleeping-bag guide (and its sources). Tried in headless Chrome at 390 px: 19, 25,5, 30 °C and invalid input give the expected text; no horizontal overflow.
+
 ## Next
 1. Add colchondebebe.com to the Associates website list (tag `solarbalcon-21` is set) and to Google Search Console (submit the sitemap).
 2. Pin verified products (`asin`) for the most common sizes (60×120, 70×140).
