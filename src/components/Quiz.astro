@@ -1,0 +1,222 @@
+---
+// Mattress quiz (home page): 3 questions, then a tailored Amazon.es search, matching
+// mattress types and accessories. Runs in the browser (logic in src/lib/recommend.ts);
+// answers never leave it. Build-time data goes in as JSON in #quiz-data.
+import type { AmazonConfig } from "../lib/amazon";
+import { features, materials, sizes, type Product } from "../lib/schemas/product";
+
+interface Props {
+  products: Product[];
+  amazon: AmazonConfig;
+}
+const { products, amazon } = Astro.props;
+const priorityKeys = ["desenfundable", "doble-cara", "transpirable", "hipoalergenico"] as const;
+---
+
+<form id="quiz" class="card">
+  <fieldset>
+    <legend>1. ¿Dónde va a dormir?</legend>
+    <div class="options">
+      {
+        Object.entries(sizes).map(([key, s], i) => (
+          <label class="opt">
+            <input type="radio" name="size" value={key} checked={i === 0} />
+            <span>
+              <strong>{s.fits}</strong>
+              <small>{s.label}</small>
+            </span>
+          </label>
+        ))
+      }
+    </div>
+    <p class="note">
+      ¿No sabes la medida? Mide el interior de la cuna y usa el <a href="/medidor-cuna/">medidor de cuna</a>.
+    </p>
+  </fieldset>
+
+  <fieldset>
+    <legend>2. ¿Prefieres algún material?</legend>
+    <div class="options">
+      <label class="opt"><input type="radio" name="material" value="any" checked /><span><strong>Me da igual</strong></span></label>
+      {
+        (["espuma", "coco", "latex", "muelles"] as const).map((m) => (
+          <label class="opt">
+            <input type="radio" name="material" value={m} />
+            <span><strong>{materials[m]}</strong></span>
+          </label>
+        ))
+      }
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>3. ¿Qué es importante para ti?</legend>
+    <div class="options">
+      {
+        priorityKeys.map((f) => (
+          <label class="opt">
+            <input type="checkbox" name="priorities" value={f} checked={f === "desenfundable"} />
+            <span><strong>{features[f]}</strong></span>
+          </label>
+        ))
+      }
+    </div>
+  </fieldset>
+  <button type="submit" class="btn">Ver mi recomendación</button>
+</form>
+
+<section id="result" hidden aria-live="polite">
+  <h2>Tu recomendación</h2>
+  <div class="card best">
+    <p>Busca un <strong id="r-what"></strong>.</p>
+    <a id="r-search" class="btn" rel="sponsored nofollow noopener" target="_blank">Ver colchones así en Amazon</a>
+    <p class="note">El enlace abre una búsqueda en Amazon.es con tus criterios.</p>
+  </div>
+  <h3>Tipos de colchón que encajan</h3>
+  <div id="r-list" class="grid"></div>
+  <h3>Antes de comprar, comprueba</h3>
+  <ul class="checks">
+    <li>Que la medida sea <strong>exactamente</strong> la interior de la cuna: si caben más de dos dedos entre colchón y lateral, es pequeño.</li>
+    <li>Que sea <strong>firme y plano</strong>: al presionar con la mano no debe hundirse ni quedar marcado.</li>
+    <li>Que el fabricante indique la norma <strong>UNE-EN 16890</strong> (colchones de cuna) en la ficha.</li>
+    <li>Que la funda sea lavable y el colchón sea nuevo, no heredado.</li>
+  </ul>
+  <h3>También vas a necesitar</h3>
+  <div id="r-acc" class="grid"></div>
+  <p><a href="/guias/sueno-seguro/">Consejos de sueño seguro para tu bebé →</a></p>
+</section>
+
+<noscript><p class="note">El buscador necesita JavaScript. Puedes ver los <a href="/colchones/">colchones por medida</a> o usar la <a href="/guias/medidas-colchon-cuna/">guía de medidas</a>.</p></noscript>
+
+<script type="application/json" id="quiz-data" set:html={JSON.stringify({ products, amazon }).replace(/</g, "\\u003c")} />
+
+<script>
+  import { amazonRel, amazonUrl, type AmazonConfig } from "../lib/amazon";
+  import { features as featureNames, materials, sizes, type Feature, type Product, type Size } from "../lib/schemas/product";
+  import { accessoriesFor, rankMattresses, searchQuery, type Answers } from "../lib/recommend";
+
+  const { products, amazon } = JSON.parse(document.getElementById("quiz-data")!.textContent!) as {
+    products: Product[];
+    amazon: AmazonConfig;
+  };
+  const form = document.getElementById("quiz") as HTMLFormElement;
+  const result = document.getElementById("result")!;
+
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
+  function card(p: Product, extra = ""): string {
+    return `<article class="card"><h4><a href="/producto/${p.id}/">${esc(p.name)}</a></h4><p>${esc(p.summary)}</p>${extra}
+      <a class="btn btn-sm" href="${esc(amazonUrl(p, amazon))}" rel="${amazonRel}" target="_blank">Ver en Amazon ↗</a></article>`;
+  }
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+    const answers: Answers = {
+      size: data.get("size") as Size,
+      material: data.get("material") as Answers["material"],
+      priorities: data.getAll("priorities") as Feature[],
+    };
+    const what = [
+      `colchón de ${sizes[answers.size].label}`,
+      answers.material !== "any" ? `de ${materials[answers.material].toLowerCase()}` : "",
+      answers.priorities.length ? `con ${answers.priorities.map((f) => featureNames[f].toLowerCase()).join(", ")}` : "",
+    ].filter(Boolean).join(" ");
+    document.getElementById("r-what")!.textContent = what;
+    (document.getElementById("r-search") as HTMLAnchorElement).href = amazonUrl({ search: searchQuery(answers) }, amazon);
+
+    const ranked = rankMattresses(products, answers);
+    document.getElementById("r-list")!.innerHTML = ranked.length
+      ? ranked
+          .map((r) => {
+            const tags = [...(r.materialMatch && answers.material !== "any" ? [materials[answers.material]] : []), ...r.matched.map((f) => featureNames[f])];
+            return card(r.product, tags.length ? `<ul class="chips">${tags.map((t) => `<li>✓ ${esc(t)}</li>`).join("")}</ul>` : "");
+          })
+          .join("")
+      : `<p class="muted">Aún no tenemos fichas para esta medida; usa la búsqueda de arriba.</p>`;
+    document.getElementById("r-acc")!.innerHTML = accessoriesFor(products, answers.size).map((p) => card(p)).join("");
+    result.hidden = false;
+    result.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+</script>
+
+<style>
+  fieldset {
+    border: 0;
+    padding: 0;
+    margin: 0 0 20px;
+  }
+  legend {
+    font-weight: 800;
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+  }
+  .options {
+    display: grid;
+    gap: 8px;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  }
+  .opt {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 10px 12px;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    cursor: pointer;
+  }
+  .opt:has(input:checked) {
+    border-color: var(--accent-strong);
+    background: var(--accent-soft);
+  }
+  .opt input {
+    margin-top: 4px;
+    accent-color: var(--accent-strong);
+  }
+  .opt span {
+    display: flex;
+    flex-direction: column;
+  }
+  .opt small {
+    color: var(--muted);
+  }
+  button.btn {
+    border: 0;
+    font-size: 1rem;
+    cursor: pointer;
+  }
+  #result {
+    margin-top: 28px;
+  }
+  .best {
+    border: 2px solid var(--accent-strong);
+  }
+  .best p:first-child {
+    font-size: 1.1rem;
+    margin-top: 0;
+  }
+  #result :global(h4) {
+    margin: 0 0 6px;
+  }
+  #result :global(h4 a) {
+    color: inherit;
+    text-decoration: none;
+  }
+  #result :global(.card) {
+    display: flex;
+    flex-direction: column;
+  }
+  #result :global(.card p) {
+    margin: 0 0 8px;
+  }
+  #result :global(.grid .btn) {
+    margin-top: auto;
+    align-self: flex-start;
+  }
+  #result :global(.grid .card p) {
+    color: var(--muted);
+    font-size: 0.93rem;
+  }
+  .checks li {
+    margin-bottom: 6px;
+  }
+</style>

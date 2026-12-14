@@ -15,16 +15,17 @@ Read `docs/ARCHITECTURE.md` (sections 3 and 5) first. For a guide use `write-gui
 2. **Share image:** add a card to `ogCards()` in `src/lib/og.ts` (`path`, short `tag`, `title`). Without it
    the page silently gets the home card; `pnpm test:site` does **not** catch that yet. Check
    `dist/og/<slug>.png` exists after the build and looks right (≤ 4 lines).
-3. Top-level section? Add it to `nav` in `src/lib/site.ts` and check the header on a 360 px wide screen:
+3. Top-level section? Add it to `nav` in `src/lib/content/site.ts` and check the header on a 360 px wide screen:
    the nav scrolls, the page must not get wider.
 4. Link it from at least one existing page (home, a guide or a size page): orphan pages rank badly.
-5. Reuse the global classes from `Base.astro` (`.card`, `.band`, `.btn`, `.crumbs`, `.lead`, `.note`) and
+5. Reuse the global classes from `src/styles/global.css` (`.card`, `.band`, `.btn`, `.crumbs`, `.lead`, `.note`) and
    the CSS tokens; check light and dark themes.
 
 ## A tool (browser code)
 
 Follow the measurer pattern:
 - Pure logic in `src/lib/<tool>.ts` with **no `astro:` imports**, plus `src/lib/<tool>.test.ts`.
+- Big UI goes in a component (`src/components/<Tool>.astro`, like `Quiz.astro`), so the page stays short.
 - The page embeds build-time data as `<script type="application/json" id="…">` (escape `<` with
   `.replace(/</g, "\\u003c")`) and a `<script>` imports the lib and renders.
 - Add a `<noscript>` line pointing to a static alternative.
@@ -34,8 +35,8 @@ Follow the measurer pattern:
 
 ## A new cot size
 
-All of these, or tests and pages break: `sizes` in `src/lib/product.ts`, `sizePages` in
-`src/lib/size-pages.ts`, `sizeWords` in `src/lib/recommend.ts`, `standardSizes` (with `page`) in
+All of these, or tests and pages break: `sizes` in `src/lib/schemas/product.ts`, `sizePages` in
+`src/lib/content/size-pages.ts`, `sizeWords` in `src/lib/recommend.ts`, `standardSizes` (with `page`) in
 `src/lib/fit.ts`, and at least one mattress YAML with that size. The quiz options, size tiles, landing
 page and share image are generated from `sizes`.
 

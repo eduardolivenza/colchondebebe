@@ -9,7 +9,7 @@ Baby sleep is a health (YMYL) topic: trust comes from sources and restraint, not
 
 ## Before writing
 
-1. Check `src/lib/guides.ts`, `docs/PROGRESS.md` and `docs/IMPROVEMENTS.md` to avoid duplicates.
+1. Check `src/lib/content/guides.ts`, `docs/PROGRESS.md` and `docs/IMPROVEMENTS.md` to avoid duplicates.
 2. Pick **one search question** the page answers ("¿Cada cuánto hay que cambiar el colchón de la cuna?").
 3. Collect facts only from sources **read this session**: AEP (enfamilia.aeped.es), Ministerio de Sanidad,
    OCU, official summaries of the standards (UNE-EN 16890, EN 716, EN 1130), manufacturer manuals. What you
@@ -35,7 +35,7 @@ Baby sleep is a health (YMYL) topic: trust comes from sources and restraint, not
    </Guide>
    ```
 
-2. Register it in `src/lib/guides.ts` (`slug`, `title` ≤ 60 chars, `description` ≤ 155 chars,
+2. Register it in `src/lib/content/guides.ts` (`slug`, `title` ≤ 60 chars, `description` ≤ 155 chars,
    `published`, `updated` = today). A unit test checks page ↔ registry; the share image comes from the
    registry automatically.
 

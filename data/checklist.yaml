@@ -1,5 +1,5 @@
 # Newborn checklist: sections in page order (top-level key = section id).
-# Schema and link rules: src/lib/checklist.ts. Quantities are orientative.
+# Schema and link rules: src/lib/schemas/checklist.ts. Quantities are orientative.
 # No infant formula (advertising restricted in Spain) and no medicines.
 dormir:
   title: Para dormir

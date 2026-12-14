@@ -1,6 +1,6 @@
-# Site operator for the legal notice (Impressum / Aviso legal) and privacy policy.
+# Site operator for the legal notice (aviso legal) and privacy policy.
 # Fill in all fields, then set ready: true. Everything here is published on the site
-# and in the public repository. Rules: src/lib/operator.ts.
+# and in the public repository. Rules: src/lib/schemas/operator.ts.
 operator:
   ready: true
   name: "Eduard Olivenza"

@@ -4,7 +4,7 @@ import ProductCard from "../../components/ProductCard.astro";
 import Illustration from "../../components/Illustration.astro";
 import { getAmazon, getProducts } from "../../lib/data";
 import { amazonRel, amazonUrl } from "../../lib/amazon";
-import { categories, features, materials, sizes, type Product } from "../../lib/product";
+import { categories, features, materials, sizes, type Product } from "../../lib/schemas/product";
 import { breadcrumbs } from "../../lib/seo";
 
 export async function getStaticPaths() {

@@ -2,7 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import ProductCard from "../../components/ProductCard.astro";
 import { getAmazon, getProducts } from "../../lib/data";
-import { sizes, type Size } from "../../lib/product";
+import { sizes, type Size } from "../../lib/schemas/product";
 import { breadcrumbs } from "../../lib/seo";
 
 const amazon = await getAmazon();

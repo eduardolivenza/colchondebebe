@@ -5,7 +5,7 @@ description: Add, change or remove items or sections of the newborn checklist (d
 
 # Edit the newborn checklist
 
-Data: `data/checklist.yaml`. Schema: `src/lib/checklist.ts`. Page: `src/pages/guias/lista-recien-nacido.astro`.
+Data: `data/checklist.yaml`. Schema: `src/lib/schemas/checklist.ts`. Page: `src/pages/guias/lista-recien-nacido.astro`.
 
 ## Format
 
@@ -36,7 +36,7 @@ words), `page` (our path, with trailing slash), or nothing.
 4. Quantities are orientative ("2–3"); notes are short and practical.
 5. Prefer `product` when a catalogue entry fits (it shows our "what to check" page), else `page`, else a
    precise `search`.
-6. Bump `updated` for `lista-recien-nacido` in `src/lib/guides.ts`.
+6. Bump `updated` for `lista-recien-nacido` in `src/lib/content/guides.ts`.
 
 ## After
 

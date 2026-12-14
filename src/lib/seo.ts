@@ -1,6 +1,6 @@
 // schema.org structured data (JSON-LD), passed to Base as `jsonLd`.
 // Never add Product, AggregateRating or Review: we have no prices or reviews (docs/AMAZON.md).
-import { SITE_NAME } from "./site";
+import { SITE_NAME } from "./content/site";
 
 export interface Faq {
   q: string;

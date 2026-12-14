@@ -63,17 +63,21 @@ flowchart LR
 The key design rule: **`src/lib/` modules that run in the browser never import `astro:*`**, so the same
 code runs in pages, in `<script>` bundles and in Node's test runner.
 
+`src/lib/` is split by role: `schemas/` (zod contracts for `data/*.yaml`), `content/` (site text and
+registries) and, at the top level, logic and helpers. Tests sit next to the top-level modules
+(`src/lib/*.test.ts`).
+
 | Module | Runs at | Role |
 |---|---|---|
-| `product.ts` | build | Product schema + enums (categories, sizes, materials, features) and their Spanish labels |
-| `checklist.ts`, `operator.ts` | build | Schemas for `data/checklist.yaml`, `data/operator.yaml` |
+| `schemas/product.ts` | build + browser (types, labels) | Product schema + enums (categories, sizes, materials, features) and their Spanish labels |
+| `schemas/checklist.ts`, `schemas/operator.ts` | build | Schemas for `data/checklist.yaml`, `data/operator.yaml` |
 | `data.ts` | build only (`astro:content`) | `getProducts()`, `getAmazon()`, `getOperator()`, `getChecklist()` (also cross-checks checklist → product ids) |
 | `amazon.ts` | build + browser | `amazonUrl({asin?, search?}, cfg)`, `amazonRel` |
 | `recommend.ts` | browser (quiz) | `searchQuery()`, `rankMattresses()`, `accessoriesFor()` |
 | `fit.ts` | browser (measurer) | `findMattress(a, b)` with `MAX_GAP` / `TIGHT` thresholds |
 | `seo.ts` | build | JSON-LD builders |
 | `og.ts` | build (Node) | Card list `ogCards()`, SVG → PNG `renderOg()` |
-| `guides.ts`, `size-pages.ts`, `site.ts` | build | Content registries and site-wide text |
+| `content/guides.ts`, `content/size-pages.ts`, `content/site.ts` | build | Content registries and site-wide text |
 
 **Passing data to the browser:** a page embeds what its script needs as
 `<script type="application/json" id="…">` (with `<` escaped), and the bundled `<script>` parses it.
@@ -82,8 +86,8 @@ No fetch, no API.
 ```mermaid
 sequenceDiagram
   participant Build as astro build
-  participant Page as index.astro (HTML)
-  participant JS as quiz script (bundle)
+  participant Page as index.astro + Quiz.astro (HTML)
+  participant JS as Quiz.astro script (bundle)
   Build->>Page: getProducts() + getAmazon() → JSON in #quiz-data
   Note over Page: shipped as static HTML
   JS->>Page: JSON.parse(#quiz-data)
@@ -139,13 +143,13 @@ erDiagram
 
 | Route | Source | Type |
 |---|---|---|
-| `/` | `pages/index.astro` | Home: hero, 3-step quiz (browser), size tiles, categories, guides, FAQ |
+| `/` | `pages/index.astro` + `components/Quiz.astro` | Home: hero, 3-step quiz (browser), size tiles, categories, guides, FAQ |
 | `/colchones/` | `colchones/index.astro` | Mattresses grouped by size |
-| `/colchones/<size>/` | `colchones/[size].astro` + `size-pages.ts` | SEO landing per size: intro, FAQ, ItemList, breadcrumbs |
+| `/colchones/<size>/` | `colchones/[size].astro` + `content/size-pages.ts` | SEO landing per size: intro, FAQ, ItemList, breadcrumbs |
 | `/producto/<id>/` | `producto/[id].astro` | One page per catalogue entry: buy box, what to check, related |
 | `/accesorios/` | `accesorios.astro` | Non-mattress categories |
 | `/medidor-cuna/` | `medidor-cuna.astro` + `fit.ts` | Cot measurer (browser), drawing to scale |
-| `/guias/` and `/guias/<slug>/` | `guias/*.astro` + `guides.ts` + `Guide.astro` | Articles (Article JSON-LD), incl. the newborn checklist |
+| `/guias/` and `/guias/<slug>/` | `guias/*.astro` + `content/guides.ts` + `Guide.astro` | Articles (Article JSON-LD), incl. the newborn checklist |
 | `/divulgacion/` | `divulgacion.astro` | Affiliate disclosure, Amazon sentence |
 | `/aviso-legal/`, `/privacidad/` | `[legal].astro` | Built only when `operator.ready: true` |
 | `/og/<path>.png` | `og/[...slug].png.ts` | Share images (excluded from the sitemap) |
@@ -155,20 +159,22 @@ erDiagram
 
 | When you add… | Also update |
 |---|---|
-| a guide | `guides.ts` (unit test checks page ↔ registry) — OG card comes from the registry |
-| any other page type | `ogCards()` in `og.ts`; `nav` in `site.ts` if it's top-level |
-| a cot size | `sizes` in `product.ts`, `sizePages`, `sizeWords` in `recommend.ts`, `standardSizes` in `fit.ts`, at least one mattress |
+| a guide | `content/guides.ts` (unit test checks page ↔ registry) — OG card comes from the registry |
+| any other page type | `ogCards()` in `og.ts`; `nav` in `content/site.ts` if it's top-level |
+| a cot size | `sizes` in `schemas/product.ts`, `sizePages`, `sizeWords` in `recommend.ts`, `standardSizes` in `fit.ts`, at least one mattress |
 | something stored in the browser | `/privacidad/` text in `[legal].astro`, `docs/DECISIONS.md` |
 
 ## 6. Visual design
 
 - **Mood:** calm nursery — cream background, sky blue accents, butter yellow highlights; light and dark
-  themes via `prefers-color-scheme` (tokens in `Base.astro` `:root`).
+  themes via `prefers-color-scheme` (tokens in `src/styles/global.css` `:root`).
 - **Tokens:** `--bg`, `--bg-band`, `--fg`, `--muted`, `--accent`, `--accent-strong`, `--link` (≥ 4.5:1),
   `--card`, `--border`, `--good`, `--radius: 18px`, `--shadow`. System font stack; no web fonts.
 - **Layout:** single 860 px column (guides 720 px), sticky translucent header, horizontally scrolling nav
   on phones (must never widen the page; see the 2026-12-11 zoom-out fix).
-- **Components:** `ProductCard` (illustration, name, max 3 chips, Amazon button), `Illustration`
+- **Styles:** site-wide rules in `src/styles/global.css` (imported by `Base.astro`); page and component
+  styles are scoped in their own `<style>`.
+- **Components:** `Quiz` (home quiz: form, results, browser script), `ProductCard` (illustration, name, max 3 chips, Amazon button), `Illustration`
   (own flat SVGs per category, `aria-hidden`), `.card`, `.band`, `.btn`, `.crumbs`, `.lead`, `.note`.
 - **Images:** no product photos (Amazon rules). Share images reuse the palette (cream, moon, blue footer).
 - **Tone:** Spanish, *tú*, short sentences, practical; safety notes stated plainly without fear-mongering.

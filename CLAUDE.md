@@ -25,22 +25,23 @@ Hosting: Cloudflare Workers static assets (`wrangler.jsonc`), custom domain colc
 
 | Path | Purpose |
 |---|---|
-| `data/products/*.yaml` | Catalogue, one file per entry (file name = id). Schema in `src/lib/product.ts` (categories, sizes, materials, features). No price or rating fields, by design |
+| `src/lib/schemas/`, `src/lib/content/`, `src/lib/*.ts` | `src/lib` is split by role: zod schemas for `data/*.yaml`; site text and registries; logic and helpers (tests next to these, `src/lib/*.test.ts`). Browser-side modules never import `astro:*` |
+| `data/products/*.yaml` | Catalogue, one file per entry (file name = id). Schema in `src/lib/schemas/product.ts` (categories, sizes, materials, features). No price or rating fields, by design |
 | `data/amazon.yaml` | Amazon.es tracking ID and `joined` flag. The Amazon notice shows only when joined |
 | `data/operator.yaml` | Site operator; `/aviso-legal/` and `/privacidad/` are built only when `ready: true` |
 | `src/lib/amazon.ts` | `amazonUrl()`: `/dp/ASIN` or `/s?k=search`, plus the tag |
 | `src/lib/recommend.ts` | Quiz logic (browser): search query from answers, mattress ranking, accessories |
-| `src/lib/guides.ts` | Guide registry (slug, title, description, updated). Register every page in `src/pages/guias/` |
-| `src/lib/site.ts` | Site name, nav, mandatory Amazon sentence |
-| `src/layouts/Base.astro`, `Guide.astro` | Page shell (header, footer with disclosure, styles), guide shell |
-| `src/pages/index.astro` | Home + quiz |
-| `src/pages/colchones/index.astro`, `colchones/[size].astro` | Mattresses by size, and one landing page per size (`/colchones/60x120/`…), text in `src/lib/size-pages.ts` |
+| `src/lib/content/guides.ts` | Guide registry (slug, title, description, updated). Register every page in `src/pages/guias/` |
+| `src/lib/content/site.ts` | Site name, nav, mandatory Amazon sentence |
+| `src/layouts/Base.astro`, `Guide.astro`, `src/styles/global.css` | Page shell (header, footer with disclosure), guide shell; site-wide CSS and design tokens |
+| `src/pages/index.astro`, `src/components/Quiz.astro` | Home; the quiz (form, results, browser script) |
+| `src/pages/colchones/index.astro`, `colchones/[size].astro` | Mattresses by size, and one landing page per size (`/colchones/60x120/`…), text in `src/lib/content/size-pages.ts` |
 | `src/pages/accesorios.astro`, `producto/[id].astro` | Accessories and one page per catalogue entry, generated from the YAML |
 | `src/components/ProductCard.astro`, `Illustration.astro` | Product card (max 3 chips); our own SVG illustrations per category (no Amazon images) |
 | `src/lib/seo.ts` | JSON-LD helpers: Organization, WebSite, BreadcrumbList, FAQPage, ItemList. Never Product/Review/AggregateRating |
 | `src/lib/og.ts`, `src/pages/og/[...slug].png.ts` | Share images (1200×630) per page, rendered at build with resvg + DejaVu (`src/assets/fonts`). New page types need a card in `ogCards()`: without one the page silently gets the home card (`pnpm test:site` only fails if the image file is missing) |
 | `src/pages/medidor-cuna.astro`, `src/lib/fit.ts` | Cot measurer: inside size → standard mattress size and gap (thresholds `MAX_GAP`, `TIGHT`, orientative). Runs in the browser |
-| `data/checklist.yaml`, `src/lib/checklist.ts`, `src/pages/guias/lista-recien-nacido.astro` | Newborn checklist: sections and items linking to a product, an Amazon search or our page. Ticks are kept in `localStorage` (mentioned in the privacy page). Never link infant formula or medicines (tested) |
+| `data/checklist.yaml`, `src/lib/schemas/checklist.ts`, `src/pages/guias/lista-recien-nacido.astro` | Newborn checklist: sections and items linking to a product, an Amazon search or our page. Ticks are kept in `localStorage` (mentioned in the privacy page). Never link infant formula or medicines (tested) |
 | `src/pages/[legal].astro` | Legal notice + privacy. Keep it in sync with what the site stores (only the checklist's `localStorage`) |
 
 ## Rules

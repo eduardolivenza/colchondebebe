@@ -4,3 +4,6 @@ dist/
 .env
 .wrangler/
 .idea/
+
+# Screenshots and other scratch files saved in the root by mistake (use a scratch folder).
+/*.png

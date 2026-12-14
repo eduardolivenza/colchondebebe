@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { accessoriesFor, rankMattresses, searchQuery, type Answers } from "./recommend.ts";
-import type { Product } from "./product.ts";
+import type { Product } from "./schemas/product.ts";
 
 const p = (id: string, over: Partial<Product>): Product => ({
   id,

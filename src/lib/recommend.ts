@@ -1,6 +1,6 @@
 // Quiz logic (runs in the browser): builds a tailored Amazon.es search and ranks the
 // catalogue mattresses for the answers. Deterministic, no API calls.
-import type { Feature, Material, Product, Size } from "./product";
+import type { Feature, Material, Product, Size } from "./schemas/product";
 
 export interface Answers {
   size: Size;

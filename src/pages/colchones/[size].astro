@@ -3,8 +3,8 @@ import Base from "../../layouts/Base.astro";
 import ProductCard from "../../components/ProductCard.astro";
 import { getAmazon, getProducts } from "../../lib/data";
 import { amazonRel, amazonUrl } from "../../lib/amazon";
-import { materials, sizes, type Size } from "../../lib/product";
-import { sizePages } from "../../lib/size-pages";
+import { materials, sizes, type Size } from "../../lib/schemas/product";
+import { sizePages } from "../../lib/content/size-pages";
 import { breadcrumbs, faqPage, itemList } from "../../lib/seo";
 import { searchQuery } from "../../lib/recommend";
 

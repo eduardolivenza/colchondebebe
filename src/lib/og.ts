@@ -4,10 +4,10 @@
 import { resolve } from "node:path";
 import { Resvg } from "@resvg/resvg-js";
 import { getProducts } from "./data";
-import { guides } from "./guides";
-import { sizes, type Size } from "./product";
-import { sizePages } from "./size-pages";
-import { SITE_NAME } from "./site";
+import { guides } from "./content/guides";
+import { sizes, type Size } from "./schemas/product";
+import { sizePages } from "./content/size-pages";
+import { SITE_NAME } from "./content/site";
 
 export interface OgCard {
   /** Page path, e.g. "/" or "/colchones/60x120/". */

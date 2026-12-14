@@ -5,7 +5,7 @@ description: Add, update or remove a catalogue entry (mattress type or accessory
 
 # Add or update a catalogue entry
 
-Read first: `src/lib/product.ts` (schema and allowed values) and `docs/AMAZON.md`.
+Read first: `src/lib/schemas/product.ts` (schema and allowed values) and `docs/AMAZON.md`.
 
 Entries are **product types** (size + material + features) that link to an Amazon.es search, not specific
 models (decision 2026-12-11). To pin a specific listing, use the `pin-asin` skill.
