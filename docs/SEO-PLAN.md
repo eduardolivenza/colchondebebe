@@ -60,7 +60,7 @@ testing).
 | **Cot / co-sleeper compatibility** | "Colchón para cuna de colecho: medidas por modelo" (table of popular models with the size from each manufacturer's manual) | High intent. Sizes only from manuals read that session; factual, no logos, no implied partnership |
 | **Safety questions** | Cuándo cambiar el colchón · Colchón de segunda mano · Chichoneras (por qué no) · Temperatura de la habitación del bebé · Cuna de viaje: colchón extra sí o no | YMYL: sources in every section |
 | **Accessories that fit the size** | Protector de colchón de cuna · Sábanas bajeras: medidas | Natural links to product pages |
-| **Tools** | Calculadora de TOG (`/calculadora-tog/`): room temperature → TOG + clothing | Linkable asset; same pattern as the measurer |
+| **Tools** | ~~Calculadora de TOG (`/calculadora-tog/`)~~ **done 2026-12-14**: room temperature vs 16–20 °C and example chart rows. No clothing advice (no source read) | Linkable asset; same pattern as the measurer |
 
 ## Phase 3 · Trust and links (ongoing)
 

@@ -58,8 +58,8 @@ Grouped by goal; the first three groups are where the traffic and revenue are.
    manufacturer manuals only (PROGRESS item 3). High intent, low competition.
 2. New guides: cuándo cambiar el colchón, cuna de viaje (colchón extra = riesgo), protector de colchón,
    chichoneras (por qué no), temperatura de la habitación, colchón de segunda mano.
-3. **TOG calculator** (`/calculadora-tog/`): room temperature → TOG and clothing layers, same pattern as
-   the measurer (pure function in `src/lib/`, unit-tested).
+3. ~~**TOG calculator** (`/calculadora-tog/`)~~ **Done 2026-12-14** (room temperature vs 16–20 °C and example chart rows;
+   no clothing advice until a source covers it).
 4. Comparison tables by material (espuma vs coco vs látex vs muelles) built from the schema enums, not
    from invented specs.
 

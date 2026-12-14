@@ -1,0 +1,215 @@
+---
+import Base from "../layouts/Base.astro";
+import { ROOM_MAX, ROOM_MIN, exampleChart } from "../lib/tog";
+import { breadcrumbs, faqPage, type Faq } from "../lib/seo";
+
+// Sources in src/lib/tog.ts and in the "Fuentes" list below (read 2026-12-14).
+const faqs: Faq[] = [
+  {
+    q: "¿Qué temperatura debe tener la habitación del bebé?",
+    a: `Entre ${ROOM_MIN} y ${ROOM_MAX} °C. El exceso de calor aumenta el riesgo de muerte súbita del lactante, así que un termómetro en la habitación ayuda a acertar.`,
+  },
+  {
+    q: "¿Qué TOG necesita mi bebé?",
+    a: "No hay una tabla oficial: cada fabricante publica la suya porque cada tejido abriga distinto. Usa la de tu saco; aquí mostramos la de un fabricante solo como ejemplo.",
+  },
+  {
+    q: "¿Cómo sé si mi bebé tiene calor?",
+    a: "Toca su pecho o su nuca. Si está caliente o sudado, quítale una capa de ropa. Que tenga las manos y los pies más fríos es normal.",
+  },
+  {
+    q: "¿Puede dormir con gorro?",
+    a: "No. Dentro de casa quítale el gorro, también para dormir: la cabeza le ayuda a soltar calor.",
+  },
+];
+const site = Astro.site!;
+const jsonLd = [
+  breadcrumbs(site, [{ name: "Calculadora de TOG" }]),
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: "Calculadora de TOG",
+    applicationCategory: "UtilitiesApplication",
+    operatingSystem: "Cualquiera (navegador)",
+    url: new URL("/calculadora-tog/", site).href,
+    inLanguage: "es-ES",
+    offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
+  },
+  faqPage(faqs),
+];
+---
+
+<Base
+  title="Calculadora de TOG: qué saco según la temperatura"
+  description="Introduce la temperatura de la habitación del bebé: te decimos si está en el rango recomendado (16–20 °C) y qué grosor de saco (TOG) se suele usar."
+  jsonLd={jsonLd}
+>
+  <p class="crumbs"><a href="/">Inicio</a> › Calculadora de TOG</p>
+  <h1>Calculadora de TOG</h1>
+  <p class="lead">
+    Mira la temperatura de la habitación donde duerme el bebé y te decimos si está en el rango recomendado y qué grosor
+    de saco de dormir (TOG) suele corresponder.
+  </p>
+
+  <form id="tog" class="card" novalidate>
+    <div class="inputs">
+      <label>
+        <span>Temperatura de la habitación</span>
+        <span class="field"><input name="t" type="text" inputmode="decimal" pattern="[0-9]+([.,][0-9]+)?" autocomplete="off" placeholder="19" required /> °C</span>
+      </label>
+      <button type="submit" class="btn">Calcular</button>
+    </div>
+    <p class="note">Mídela con un termómetro de habitación, cerca de la cuna y a la hora de dormir.</p>
+  </form>
+  <noscript>
+    <p class="note">
+      La calculadora necesita JavaScript. Lo recomendado es una habitación entre {ROOM_MIN} y {ROOM_MAX} °C; la tabla de
+      abajo y la <a href="/guias/saco-de-dormir-tog/">guía de sacos</a> te ayudan a elegir.
+    </p>
+  </noscript>
+
+  <section id="out" hidden aria-live="polite">
+    <div class="card result">
+      <p id="o-title" class="big"></p>
+      <p id="o-text"></p>
+      <p id="o-tog"></p>
+      <p class="note">
+        Sigue siempre la tabla de tu saco: cada tejido abriga distinto. Comprueba al bebé tocando su pecho o su nuca; si
+        está caliente o sudado, quítale una capa.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Tabla de ejemplo</h2>
+    <p>
+      La de un fabricante de sacos (Love to Dream). Las franjas se solapan tal como las publica; usa la de tu saco si es
+      distinta.
+    </p>
+    <table>
+      <thead><tr><th>Temperatura de la habitación</th><th>TOG del saco</th></tr></thead>
+      <tbody>{exampleChart.map((r) => <tr><td>{r.label}</td><td>{r.tog} TOG</td></tr>)}</tbody>
+    </table>
+    <p>
+      Más sobre tallas, diseño y qué no hacer en la <a href="/guias/saco-de-dormir-tog/">guía del saco de dormir</a>.
+      Para medir la temperatura, un <a href="/producto/termometro-habitacion/">termómetro de habitación</a>.
+    </p>
+  </section>
+
+  <section class="faq">
+    <h2>Preguntas frecuentes</h2>
+    {faqs.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+  </section>
+
+  <section>
+    <h2>Fuentes</h2>
+    <ul>
+      <li>NHS (sistema público de salud del Reino Unido), <a href="https://www.nhs.uk/baby/caring-for-a-newborn/reduce-the-risk-of-sudden-infant-death-syndrome/" rel="noopener">Reduce the risk of sudden infant death syndrome (SIDS)</a></li>
+      <li>The Lullaby Trust (Reino Unido): <a href="https://www.lullabytrust.org.uk/safer-sleep-advice/baby-room-temperature/" rel="noopener">Room temperature</a></li>
+      <li>Love to Dream (fabricante de sacos), tabla de TOG: <a href="https://lovetodream.co.uk/blogs/baby-sleep/what-is-a-tog-rating" rel="noopener">What is a TOG rating?</a></li>
+    </ul>
+    <p class="note">Información general: ante cualquier duda, consulta con tu pediatra.</p>
+  </section>
+</Base>
+
+<script>
+  import { ROOM_MAX, ROOM_MIN, togFor } from "../lib/tog";
+
+  const form = document.getElementById("tog") as HTMLFormElement;
+  const out = document.getElementById("out")!;
+  const $ = (id: string) => document.getElementById(id)!;
+  const deg = (n: number) => `${n.toLocaleString("es-ES")} °C`;
+  const range = `${ROOM_MIN} y ${ROOM_MAX} °C`;
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const r = togFor(parseFloat(String(new FormData(form).get("t")).replace(",", ".")));
+    out.hidden = false;
+    if (!r.ok) {
+      $("o-title").textContent = "Revisa la temperatura";
+      $("o-text").textContent = "Introduce la temperatura de la habitación en grados (entre 5 y 40).";
+      $("o-tog").textContent = "";
+      return;
+    }
+    const texts = {
+      fria: [`La habitación está fresca (${deg(r.temp)})`, `Lo recomendado es entre ${range}. Si no puedes caldearla, un saco más grueso.`],
+      ideal: [`Temperatura recomendada (${deg(r.temp)})`, `Está entre ${range}, el rango recomendado para que el bebé duerma sin pasar calor.`],
+      calida: [`La habitación está cálida (${deg(r.temp)})`, `Lo recomendado es entre ${range}: ventila o refresca la habitación si puedes, y usa un saco más fino y menos ropa.`],
+      "muy-calida": [
+        `Hace mucho calor (${deg(r.temp)})`,
+        `Lo recomendado es entre ${range}. Refresca la habitación y viste al bebé con ropa ligera; quítale capas si está caliente o sudado.`,
+      ],
+    }[r.status];
+    $("o-title").textContent = texts[0];
+    $("o-text").textContent = texts[1];
+    $("o-tog").textContent = r.rows.length
+      ? `En la tabla de ejemplo: ${r.rows.map((x) => `${x.tog} TOG (${x.label})`).join(" o ")}.`
+      : "La tabla de ejemplo no indica un saco para esta temperatura.";
+    out.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+</script>
+
+<style>
+  .inputs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    align-items: flex-end;
+  }
+  label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-weight: 700;
+  }
+  .field {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 400;
+  }
+  input {
+    width: 110px;
+    font-size: 1.1rem;
+    padding: 8px 10px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg);
+    color: var(--fg);
+  }
+  input:focus {
+    border-color: var(--accent-strong);
+  }
+  button.btn {
+    border: 0;
+    font-size: 1rem;
+    cursor: pointer;
+  }
+  #out {
+    margin-top: 20px;
+  }
+  .result {
+    border: 2px solid var(--accent-strong);
+  }
+  .result p {
+    margin-top: 0;
+  }
+  .big {
+    font-size: 1.3rem;
+    font-weight: 800;
+    margin: 0 0 6px;
+  }
+  section {
+    margin-top: 28px;
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+  }
+  th,
+  td {
+    text-align: left;
+    padding: 6px 10px;
+    border-bottom: 1px solid var(--border);
+  }
+</style>
