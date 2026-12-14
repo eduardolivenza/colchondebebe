@@ -22,8 +22,7 @@ const priorityKeys = ["desenfundable", "doble-cara", "transpirable", "hipoalerge
           <label class="opt">
             <input type="radio" name="size" value={key} checked={i === 0} />
             <span>
-              <strong>{s.fits}</strong>
-              <small>{s.label}</small>
+              <strong>{s.fits}</strong> <small>{s.label}</small>
             </span>
           </label>
         ))
@@ -150,34 +149,60 @@ const priorityKeys = ["desenfundable", "doble-cara", "transpirable", "hipoalerge
     font-size: 1.1rem;
     margin-bottom: 10px;
   }
+  /* Answers as soft pills. The native input is hidden visually but stays focusable and announced. */
   .options {
-    display: grid;
+    display: flex;
+    flex-wrap: wrap;
     gap: 8px;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   }
   .opt {
-    display: flex;
-    gap: 10px;
-    align-items: flex-start;
-    padding: 10px 12px;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 100%;
+    padding: 8px 16px;
     border: 2px solid var(--border);
-    border-radius: 12px;
+    /* Not 999px: a pill that wraps to two lines would turn into an oval. */
+    border-radius: 22px;
+    background: var(--card);
     cursor: pointer;
+    transition: border-color 0.15s, background-color 0.15s;
+  }
+  .opt:hover {
+    border-color: var(--accent);
+  }
+  .opt input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+  }
+  .opt:has(input:focus-visible) {
+    outline: 3px solid var(--accent-strong);
+    outline-offset: 2px;
   }
   .opt:has(input:checked) {
     border-color: var(--accent-strong);
     background: var(--accent-soft);
   }
-  .opt input {
-    margin-top: 4px;
-    accent-color: var(--accent-strong);
+  /* A tick for checked answers, so the choice doesn't rely on colour alone. */
+  .opt:has(input:checked)::before {
+    content: "✓";
+    font-weight: 800;
+    color: var(--link);
   }
   .opt span {
-    display: flex;
-    flex-direction: column;
+    overflow-wrap: anywhere;
+  }
+  .opt strong {
+    font-weight: 700;
   }
   .opt small {
     color: var(--muted);
+    font-size: 0.85rem;
+    white-space: nowrap;
   }
   button.btn {
     border: 0;

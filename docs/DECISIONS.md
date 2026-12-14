@@ -49,3 +49,6 @@ Static Astro site, data in YAML (`data/`), Cloudflare Workers static assets, no 
 
 ## 2026-12-14 · TOG table follows a named manufacturer chart
 **Why:** there's no official TOG table (The Lullaby Trust says it can't give one). The guide shows Love to Dream's chart as an example and tells readers to follow their own bag's chart; room 16–20 °C comes from the NHS.
+
+## 2026-12-14 · Nunito as the site font
+**Why:** the owner asked for a friendlier look; system fonts (DejaVu, Roboto) with heavy bold headings felt technical. Nunito is rounded and readable, OFL-licensed, self-hosted from `@fontsource-variable/nunito` (no third-party requests, no cookies), ≈ 40 KB for the latin file with `font-display: swap`. Alternative: `ui-rounded` system stack (free, but only Apple devices have a rounded system font).

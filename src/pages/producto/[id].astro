@@ -184,6 +184,18 @@ const jsonLd = [
   .specs dd {
     margin: 0;
   }
+  @media (max-width: 480px) {
+    .specs {
+      grid-template-columns: 1fr;
+      gap: 2px;
+    }
+    .specs dd {
+      margin-bottom: 10px;
+    }
+    .specs dd:last-child {
+      margin-bottom: 0;
+    }
+  }
   .buy {
     border: 2px solid var(--accent-strong);
   }
