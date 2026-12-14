@@ -47,6 +47,12 @@
 - `/guias/chichoneras-cuna/`: why not to use cot bumpers (asphyxia, entrapment, climbing), bars spacing instead, mesh bumpers (not banned in the US but not needed), the US ban since 2022 vs no ban found in Spain, what to put in the cot. Sources read verbatim: AAP HealthyChildren (es), CPSC, Lullaby Trust, NHS, CDC (es), OCU (2010), Comunidad de Madrid.
 - Linked from /accesorios/, sueño seguro, the checklist and mattress product pages. Checked at 390 px.
 
+## 2026-12-14 · Friendlier look
+- Nunito font (self-hosted), body text 17 px, balanced headings.
+- Quiz answers as compact pills with a ✓ (fixes text overflowing its box on phones).
+- Mobile nav fades at the right edge to show it scrolls; product specs stacked on phones; guide notes as a soft info box, tables as rounded cards, coloured list bullets; form controls use the site font.
+- Checked in headless Chrome at 390 and 1280 px, light and dark, quiz result and measurer.
+
 ## Next
 1. Add colchondebebe.com to the Associates website list (tag `solarbalcon-21` is set) and to Google Search Console (submit the sitemap).
 2. Pin verified products (`asin`) for the most common sizes (60×120, 70×140).

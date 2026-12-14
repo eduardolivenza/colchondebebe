@@ -59,8 +59,39 @@ const jsonLd = [
     margin-bottom: 6px;
   }
   .guide :global(table) {
-    border-collapse: collapse;
+    border-collapse: separate;
+    border-spacing: 0;
     width: 100%;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .guide :global(thead th) {
+    background: var(--accent-soft);
+  }
+  .guide :global(tbody tr:last-child td) {
+    border-bottom: 0;
+  }
+  .guide > .note {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 10px 14px;
+    border-radius: 14px;
+    background: var(--bg-band);
+  }
+  .guide > .note::before {
+    content: "ℹ";
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 1.4em;
+    height: 1.4em;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    color: var(--link);
+    font-weight: 800;
   }
   .guide :global(th),
   .guide :global(td) {

@@ -8,7 +8,7 @@ phases should be re-ordered by what it shows. Related: `docs/IMPROVEMENTS.md` (A
 
 | Strength | Detail |
 |---|---|
-| Fast, static, mobile-first | No JS frameworks, system fonts, no images except SVG |
+| Fast, static, mobile-first | No JS frameworks, one self-hosted font (≈ 40 KB), no images except SVG |
 | Clean basics | One H1 per page, canonical, sitemap, robots, `lang="es"`, share images on every page |
 | Structured data | Organization, WebSite, BreadcrumbList, FAQPage, ItemList, Article, WebApplication |
 | Size-intent landing pages | `/colchones/60x120/` etc., 240–600 words with FAQ |

@@ -171,11 +171,15 @@ erDiagram
 - **Mood:** calm nursery — cream background, sky blue accents, butter yellow highlights; light and dark
   themes via `prefers-color-scheme` (tokens in `src/styles/global.css` `:root`).
 - **Tokens:** `--bg`, `--bg-band`, `--fg`, `--muted`, `--accent`, `--accent-strong`, `--link` (≥ 4.5:1),
-  `--card`, `--border`, `--good`, `--radius: 18px`, `--shadow`. System font stack; no web fonts.
+  `--card`, `--border`, `--good`, `--radius: 18px`, `--shadow`. Font: Nunito (rounded), self-hosted from
+  `@fontsource-variable/nunito` (latin file ≈ 40 KB, `font-display: swap`), system fonts as fallback.
 - **Layout:** single 860 px column (guides 720 px), sticky translucent header, horizontally scrolling nav
   on phones (must never widen the page; see the 2026-12-11 zoom-out fix).
 - **Styles:** site-wide rules in `src/styles/global.css` (imported by `Base.astro`); page and component
   styles are scoped in their own `<style>`.
+- **Friendly details:** quiz answers as soft pills with a ✓ when chosen (input hidden visually, still focusable),
+  coloured list bullets, guide notes as a soft info box, tables as rounded cards, a fade at the right of the
+  mobile nav to show it scrolls.
 - **Components:** `Quiz` (home quiz: form, results, browser script), `ProductCard` (illustration, name, max 3 chips, Amazon button), `Illustration`
   (own flat SVGs per category, `aria-hidden`), `.card`, `.band`, `.btn`, `.crumbs`, `.lead`, `.note`.
 - **Images:** no product photos (Amazon rules). Share images reuse the palette (cream, moon, blue footer).
