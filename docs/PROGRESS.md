@@ -17,9 +17,15 @@
 - `/medidor-cuna/`: inside size → mattress size, gap per dimension, drawing to scale, links to the size page and Amazon. Added to the nav and linked from home, size pages and the size guide.
 - Fixed: on phones the header nav widened the page to ~640 px, so the whole site was zoomed out (live since the UI PR).
 
+## 2026-12-14 · Architecture docs and skills
+- `docs/ARCHITECTURE.md` (purpose, system, data model, pages, design, SEO, compliance, quality gates) and `docs/IMPROVEMENTS.md` (23 weak points, roadmap).
+- Project skills in `.claude/skills/`: dev-server, add-product, pin-asin, write-guide-page, add-page, edit-checklist, session-log.
+- Docs only; no code changed.
+
 ## Next
 1. Add colchondebebe.com to the Associates website list (tag `solarbalcon-21` is set) and to Google Search Console (submit the sitemap).
 2. Pin verified products (`asin`) for the most common sizes (60×120, 70×140).
 3. Compatibility pages per popular cot / co-sleeper model (sizes from manufacturer sources only).
 4. TOG calculator; more guides (cuándo cambiar el colchón, cuna de viaje, protector, chichoneras, temperatura habitación).
 5. "Quiénes somos y cómo elegimos" page; Pinterest pins for the checklist.
+6. Add sources to the four guides without them and fix the share-image check (`docs/IMPROVEMENTS.md` A1, A10).
