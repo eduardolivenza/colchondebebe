@@ -9,12 +9,13 @@ Read `docs/ARCHITECTURE.md` (sections 3 and 5) first. For a guide use `write-gui
 
 ## A page
 
-1. `src/pages/<slug>.astro` (Spanish slug, kebab-case), wrapped in `Base` with `title` (≤ 60 chars, the
-   site name is appended) and `description` (≤ 155 chars). Breadcrumbs: `<p class="crumbs">` plus
+1. `src/pages/<slug>.astro` (Spanish slug, kebab-case), wrapped in `Base` with `title` (≤ 60 chars; the
+   site name is appended only if it still fits) and `description` (120–155 chars; `test:site` fails
+   outside 70–160). Breadcrumbs: `<p class="crumbs">` plus
    `breadcrumbs()` from `src/lib/seo.ts` in `jsonLd`. FAQ blocks get `faqPage()`.
 2. **Share image:** add a card to `ogCards()` in `src/lib/og.ts` (`path`, short `tag`, `title`). Without it
-   the page silently gets the home card; `pnpm test:site` does **not** catch that yet. Check
-   `dist/og/<slug>.png` exists after the build and looks right (≤ 4 lines).
+   the page gets the home card and `pnpm test:site` fails. Check `dist/og/<slug>.png` looks right
+   (≤ 4 lines).
 3. Top-level section? Add it to `nav` in `src/lib/content/site.ts` and check the header on a 360 px wide screen:
    the nav scrolls, the page must not get wider.
 4. Link it from at least one existing page (home, a guide or a size page): orphan pages rank badly.

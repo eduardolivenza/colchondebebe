@@ -7,6 +7,7 @@ import { parse } from "yaml";
 import { productSchema, sizes, type Size } from "./schemas/product.ts";
 import { guides } from "./content/guides.ts";
 import { checklistSectionSchema } from "./schemas/checklist.ts";
+import { productDescription } from "./content/product-text.ts";
 
 const root = new URL("../../", import.meta.url);
 const productDir = new URL("data/products/", root);
@@ -89,5 +90,13 @@ test("checklist never links infant formula or medicines", () => {
   const text = readFileSync(new URL("data/checklist.yaml", root), "utf8").replace(/^#.*$/gm, "").toLowerCase();
   for (const word of ["leche de fórmula", "leche de formula", "leche infantil", "paracetamol", "ibuprofeno", "suero"]) {
     assert.ok(!text.includes(word), `checklist mentions "${word}"`);
+  }
+});
+
+test("mattress pages get a 120–155 character description", () => {
+  for (const { file, data } of products) {
+    if (data.category !== "colchon") continue;
+    const d = productDescription({ ...data, id: file.replace(/\.yaml$/, "") });
+    assert.ok(d.length >= 120 && d.length <= 155, `${file}: ${d.length} characters: ${d}`);
   }
 });

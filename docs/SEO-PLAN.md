@@ -34,7 +34,10 @@ phases should be re-ordered by what it shows. Related: `docs/IMPROVEMENTS.md` (A
    to connect rankings to revenue (IMPROVEMENTS A6–A7).
 4. After 4–6 weeks: export queries by page, and use them to re-order phases 2–3.
 
-## Phase 1 · On-page fixes (S–M, one or two PRs)
+## Phase 1 · On-page fixes (S–M, one or two PRs) — done 2026-12-14
+
+Result: every indexable title ≤ 60 characters, descriptions ≥ 89 (mattress pages 128–154), mattress
+pages 284–468 words, accessory pages `noindex`, guides with `lastmod`, and `test:site` enforces it.
 
 | # | Change | How |
 |---|---|---|

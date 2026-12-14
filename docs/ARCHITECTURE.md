@@ -204,7 +204,7 @@ erDiagram
 | zod schemas (build) | Bad YAML, forbidden fields, unknown enum values |
 | `pnpm test:unit` | Amazon URLs, quiz ranking, fit thresholds, product/checklist/guide consistency, formula ban |
 | `pnpm check` | Type errors in `.astro` and `.ts` |
-| `pnpm test:site` | Broken internal links, pages missing from the sitemap, og:image not built |
+| `pnpm test:site` | Broken internal links, sitemap gaps (and noindex pages in it), og:image not built or the home card reused, title > 60, description outside 70–160, H1 count ≠ 1, missing canonical, forbidden JSON-LD |
 | `pnpm test:live` (after deploy) | Every sitemap URL returns 200 live; unknown URL returns 404 (retries during DNS warm-up) |
 
 ## 10. Deployment

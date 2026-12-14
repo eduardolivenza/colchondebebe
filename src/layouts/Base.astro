@@ -16,7 +16,9 @@ const { title, description, jsonLd = [], noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const amazon = await getAmazon();
 const hasLegalPages = (await getOperator()) !== null;
-const fullTitle = Astro.url.pathname === "/" ? title : `${title} · ${SITE_NAME}`;
+// Search results cut titles at ~60 characters: add the site name only when it fits.
+const suffixed = `${title} · ${SITE_NAME}`;
+const fullTitle = Astro.url.pathname === "/" || suffixed.length > 60 ? title : suffixed;
 const ogImage = new URL(await ogImagePath(Astro.url.pathname), Astro.site).href;
 // Highlight the section the page belongs to (e.g. /colchones/60x120/ → Colchones).
 const current = (href: string) =>

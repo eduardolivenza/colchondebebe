@@ -6,6 +6,7 @@ import { getAmazon, getProducts } from "../../lib/data";
 import { amazonRel, amazonUrl } from "../../lib/amazon";
 import { categories, features, materials, sizes, type Product } from "../../lib/schemas/product";
 import { breadcrumbs } from "../../lib/seo";
+import { featureNotes, materialNotes, productDescription } from "../../lib/content/product-text";
 
 export async function getStaticPaths() {
   return (await getProducts()).map((product) => ({ params: { id: product.id }, props: { product } }));
@@ -16,6 +17,8 @@ const related = (await getProducts())
   .filter((o) => o.id !== p.id && o.category === p.category && (p.sizes.length === 0 || o.sizes.some((s) => p.sizes.includes(s))))
   .slice(0, 3);
 const isMattress = p.category === "colchon";
+// Accessory pages stay out of search results: thin and overlapping /accesorios/ (decision 2026-12-14).
+// astro.config.mjs keeps them out of the sitemap too.
 const firstSize = p.sizes[0];
 const back = isMattress ? { href: "/colchones/", label: "Colchones" } : { href: "/accesorios/", label: "Accesorios" };
 const sizeCrumb = isMattress && firstSize ? { href: `/colchones/${firstSize}/`, label: sizes[firstSize].label } : undefined;
@@ -28,7 +31,7 @@ const jsonLd = [
 ];
 ---
 
-<Base title={p.name} description={p.summary} jsonLd={jsonLd}>
+<Base title={p.name} description={productDescription(p)} jsonLd={jsonLd} noindex={!isMattress}>
   <p class="crumbs">
     <a href="/">Inicio</a> › <a href={back.href}>{back.label}</a>
     {sizeCrumb && <> › <a href={sizeCrumb.href}>{sizeCrumb.label}</a></>}
@@ -65,6 +68,51 @@ const jsonLd = [
       <section>
         <h2>Qué comprobar antes de comprar</h2>
         <ul class="tips">{p.tips.map((t) => <li>{t}</li>)}</ul>
+      </section>
+    )
+  }
+
+  {
+    isMattress && p.material && (
+      <section>
+        <h2>El material: {materials[p.material].toLowerCase()}</h2>
+        <p>
+          {materialNotes[p.material].good} {materialNotes[p.material].watch}
+        </p>
+      </section>
+    )
+  }
+
+  {
+    p.features.length > 0 && (
+      <section>
+        <h2>Qué significa cada característica</h2>
+        <dl class="feats">
+          {p.features.map((f) => (
+            <>
+              <dt>{features[f]}</dt>
+              <dd>{featureNotes[f]}</dd>
+            </>
+          ))}
+        </dl>
+      </section>
+    )
+  }
+
+  {
+    isMattress && firstSize && (
+      <section>
+        <h2>Cómo comprobar que encaja</h2>
+        <ul class="tips">
+          <li>
+            Mide el interior ({sizes[firstSize].fits.toLowerCase()}) o búscalo en su manual; el{" "}
+            <a href="/medidor-cuna/">medidor de cuna</a> te dice qué medida de colchón buscar.
+          </li>
+          <li>Entre el colchón y los laterales no debe quedar un hueco de más de 3 cm (más o menos dos dedos).</li>
+          <li>Firme y plano: al presionarlo con la mano no debe hundirse ni quedar marcado.</li>
+          <li>El grosor, el que indique el manual: con el colchón puesto, la barandilla debe seguir siendo alta.</li>
+          <li>En la cuna, solo el colchón y una sábana bajera ajustable: sin almohadas, edredones ni chichoneras.</li>
+        </ul>
       </section>
     )
   }
@@ -148,6 +196,13 @@ const jsonLd = [
   }
   .tips li {
     margin-bottom: 6px;
+  }
+  .feats dt {
+    font-weight: 700;
+    margin-top: 10px;
+  }
+  .feats dd {
+    margin: 2px 0 0;
   }
   section {
     margin-top: 28px;

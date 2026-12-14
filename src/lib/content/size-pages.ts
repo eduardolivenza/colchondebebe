@@ -94,7 +94,8 @@ export const sizePages: Record<Size, SizePage> = {
   moises: {
     title: "Colchón para moisés o capazo",
     h1: "Colchón para moisés o capazo",
-    description: "Colchones para moisés, capazos y cestos: cómo medir formas ovaladas y qué evitar.",
+    description:
+      "Colchón para moisés, capazo o cesto: cómo medir formas ovaladas o trapezoidales, por qué debe ser fino y firme y qué no añadir encima.",
     intro: [
       "Moisés, capazos y cestos tienen formas y medidas muy distintas, a menudo ovaladas o trapezoidales.",
       "El colchón debe ser fino, firme y ocupar todo el fondo sin dejar huecos.",
