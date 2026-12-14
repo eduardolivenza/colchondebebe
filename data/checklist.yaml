@@ -34,7 +34,7 @@ bano:
   order: 4
   items:
     - { id: banera, name: "Bañera de bebé", search: "bañera bebe" }
-    - { id: termometro-bano, name: "Termómetro de baño", search: "termometro baño bebe", optional: true, note: "El agua, a unos 37 °C." }
+    - { id: termometro-bano, name: "Termómetro de baño", search: "termometro baño bebe", optional: true, note: "Comprueba siempre la temperatura del agua antes de bañarle." }
     - { id: toallas, name: "Toallas con capucha", qty: "2", search: "toalla capucha bebe" }
     - { id: gel, name: "Gel suave para bebé", search: "gel baño bebe piel sensible" }
     - { id: unas, name: "Tijeras de punta redonda o lima", search: "tijeras uñas bebe punta redonda" }

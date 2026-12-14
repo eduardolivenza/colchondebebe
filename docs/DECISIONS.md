@@ -37,3 +37,9 @@ Static Astro site, data in YAML (`data/`), Cloudflare Workers static assets, no 
 
 ## 2026-12-11 · Cot measurer thresholds are orientative
 **Why:** EN 716 / EN 16890 define the fit, but we haven't read their exact figures. The measurer uses the practical "two fingers" rule (≤ 3 cm of play per dimension) and says so; constants in `src/lib/fit.ts`.
+
+## 2026-12-14 · Gap rule = 3 cm, sourced
+**Why:** Comunidad de Madrid's consumer page on cots (read 2026-12-14) says the gap between mattress and sides must not exceed 3 cm, which matches `MAX_GAP`. Guides now say "más de 3 cm (unos dos dedos)". A search snippet attributes 2 cm per side to AEP enfamilia, but the page refused our fetch: verify in a browser and tighten if AEP says 2 cm.
+
+## 2026-12-14 · TOG table follows a named manufacturer chart
+**Why:** there's no official TOG table (The Lullaby Trust says it can't give one). The guide shows Love to Dream's chart as an example and tells readers to follow their own bag's chart; room 16–20 °C comes from the NHS.

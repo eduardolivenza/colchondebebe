@@ -4,7 +4,7 @@ Static affiliate site in Spanish about cot mattresses and newborn sleep products
 Sister project of `../balcony-solar` (same stack and rules).
 
 **Read first:** `docs/PROGRESS.md`, `docs/DECISIONS.md`, `docs/AMAZON.md` (before touching any link or adding product data).
-`docs/ARCHITECTURE.md` explains purpose, architecture and design; `docs/IMPROVEMENTS.md` lists weak points and the roadmap.
+`docs/ARCHITECTURE.md` explains purpose, architecture and design; `docs/IMPROVEMENTS.md` lists weak points and the roadmap; `docs/SEO-PLAN.md` the SEO audit and plan.
 
 **Skills** (`.claude/skills/`): `dev-server`, `add-product`, `pin-asin`, `write-guide-page`, `add-page`, `edit-checklist`, `session-log`.
 
