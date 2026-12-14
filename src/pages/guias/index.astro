@@ -1,31 +1,67 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { guides } from "../../lib/content/guides";
+import { guideTopics, guides, type GuideTopic } from "../../lib/content/guides";
+import { breadcrumbs } from "../../lib/seo";
+
+const topics = Object.entries(guideTopics) as [GuideTopic, (typeof guideTopics)[GuideTopic]][];
+const jsonLd = [breadcrumbs(Astro.site!, [{ name: "Guías" }])];
 ---
 
-<Base title="Guías sobre el colchón y el sueño del bebé" description="Guías prácticas para elegir el colchón de cuna, acertar con la medida y dormir al bebé de forma segura.">
+<Base
+  title="Guías sobre el colchón y el sueño del bebé"
+  description="Guías prácticas para elegir el colchón de cuna, acertar con la medida, preparar la llegada del bebé y que duerma de forma segura."
+  jsonLd={jsonLd}
+>
+  <p class="crumbs"><a href="/">Inicio</a> › Guías</p>
   <h1>Guías</h1>
-  <div class="grid">
-    {
-      guides.map((g) => (
-        <article class="card">
-          <h2><a href={`/guias/${g.slug}/`}>{g.title}</a></h2>
-          <p>{g.description}</p>
-        </article>
-      ))
-    }
-  </div>
+  <p class="lead">
+    Información práctica para elegir el colchón y lo que rodea al sueño del recién nacido. Cada guía indica sus fuentes
+    y la fecha de su última revisión; ninguna sustituye el consejo de tu pediatra.
+  </p>
+  <p>
+    ¿Buscas algo concreto? Prueba el <a href="/">buscador de colchones</a> (3 preguntas), el
+    <a href="/medidor-cuna/">medidor de cuna</a> o los <a href="/colchones/">colchones por medida</a>.
+  </p>
+
+  {
+    topics.map(([key, t]) => (
+      <section class="topic">
+        <h2>{t.title}</h2>
+        <p class="muted">{t.intro}</p>
+        <div class="grid">
+          {guides
+            .filter((g) => g.topic === key)
+            .map((g) => (
+              <article class="card">
+                <h3>
+                  <a href={`/guias/${g.slug}/`}>{g.title}</a>
+                </h3>
+                <p>{g.description}</p>
+              </article>
+            ))}
+        </div>
+      </section>
+    ))
+  }
 </Base>
 
 <style>
-  h2 {
-    font-size: 1.1rem;
+  .topic {
+    margin-top: 28px;
+  }
+  .topic > p {
+    margin-top: 0;
+  }
+  h3 {
+    font-size: 1.05rem;
     margin: 0 0 6px;
   }
-  h2 a {
+  h3 a {
     color: inherit;
   }
   .card p {
     margin: 0;
+    color: var(--muted);
+    font-size: 0.93rem;
   }
 </style>

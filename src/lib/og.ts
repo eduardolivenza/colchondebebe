@@ -3,7 +3,7 @@
 // and CI builds look the same. Base.astro uses the page's card, or the home card.
 import { resolve } from "node:path";
 import { Resvg } from "@resvg/resvg-js";
-import { getProducts } from "./data";
+import { getOperator, getProducts } from "./data";
 import { guides } from "./content/guides";
 import { sizes, type Size } from "./schemas/product";
 import { sizePages } from "./content/size-pages";
@@ -28,6 +28,13 @@ export function ogCards(): Promise<OgCard[]> {
     { path: "/guias/", tag: "Guías", title: "Guías sobre el colchón y el sueño del bebé" },
     ...guides.map((g) => ({ path: `/guias/${g.slug}/`, tag: "Guía", title: g.title })),
     ...(await getProducts()).map((p) => ({ path: `/producto/${p.id}/`, tag: "Qué comprobar", title: p.name })),
+    { path: "/divulgacion/", tag: "Transparencia", title: "Cómo se financia esta web" },
+    ...((await getOperator())
+      ? [
+          { path: "/aviso-legal/", tag: "Legal", title: "Aviso legal" },
+          { path: "/privacidad/", tag: "Legal", title: "Política de privacidad" },
+        ]
+      : []),
   ])();
   return cards;
 }
@@ -35,7 +42,8 @@ export function ogCards(): Promise<OgCard[]> {
 /** "/" → "index", "/colchones/60x120/" → "colchones/60x120". */
 export const ogSlug = (path: string) => path.replace(/^\/|\/$/g, "") || "index";
 
-/** Share image URL path for a page path (falls back to the home card). */
+/** Share image URL path for a page path. Pages without a card fall back to the home card; `pnpm test:site`
+ * fails when that happens to any page other than the home page and 404. */
 export async function ogImagePath(path: string): Promise<string> {
   const card = (await ogCards()).find((c) => c.path === path);
   return `/og/${ogSlug(card ? card.path : "/")}.png`;

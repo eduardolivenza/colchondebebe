@@ -11,7 +11,7 @@ Sister project of `../balcony-solar` (same stack and rules).
 ## Stack and commands
 
 Astro 7 (static), TypeScript 6 (pinned: `astro check` doesn't support TS 7), pnpm.
-`pnpm dev` (http://localhost:4321) · `pnpm check` · `pnpm build` · `pnpm test:unit` (`src/lib/*.test.ts`, Node's test runner) · `pnpm test:site` (internal links + sitemap on `dist/`, after build) · `pnpm test` (both) · `pnpm test:live <url>`.
+`pnpm dev` (http://localhost:4321) · `pnpm check` · `pnpm build` · `pnpm test:unit` (`src/lib/*.test.ts`, Node's test runner) · `pnpm test:site` (on `dist/` after build: internal links, sitemap, share images, and SEO basics: title ≤ 60, description 70–160, one H1, canonical, no Product/Review JSON-LD) · `pnpm test` (both) · `pnpm test:live <url>`.
 Hosting: Cloudflare Workers static assets (`wrangler.jsonc`), custom domain colchondebebe.com.
 
 ## Git workflow (always)
@@ -36,10 +36,10 @@ Hosting: Cloudflare Workers static assets (`wrangler.jsonc`), custom domain colc
 | `src/layouts/Base.astro`, `Guide.astro`, `src/styles/global.css` | Page shell (header, footer with disclosure), guide shell; site-wide CSS and design tokens |
 | `src/pages/index.astro`, `src/components/Quiz.astro` | Home; the quiz (form, results, browser script) |
 | `src/pages/colchones/index.astro`, `colchones/[size].astro` | Mattresses by size, and one landing page per size (`/colchones/60x120/`…), text in `src/lib/content/size-pages.ts` |
-| `src/pages/accesorios.astro`, `producto/[id].astro` | Accessories and one page per catalogue entry, generated from the YAML |
+| `src/pages/accesorios.astro`, `producto/[id].astro`, `src/lib/content/product-text.ts` | Accessories and one page per catalogue entry, generated from the YAML; mattress pages get material, feature and fit sections and a built description. Accessory pages are `noindex` and out of the sitemap (`astro.config.mjs`) |
 | `src/components/ProductCard.astro`, `Illustration.astro` | Product card (max 3 chips); our own SVG illustrations per category (no Amazon images) |
 | `src/lib/seo.ts` | JSON-LD helpers: Organization, WebSite, BreadcrumbList, FAQPage, ItemList. Never Product/Review/AggregateRating |
-| `src/lib/og.ts`, `src/pages/og/[...slug].png.ts` | Share images (1200×630) per page, rendered at build with resvg + DejaVu (`src/assets/fonts`). New page types need a card in `ogCards()`: without one the page silently gets the home card (`pnpm test:site` only fails if the image file is missing) |
+| `src/lib/og.ts`, `src/pages/og/[...slug].png.ts` | Share images (1200×630) per page, rendered at build with resvg + DejaVu (`src/assets/fonts`). New page types need a card in `ogCards()`; `pnpm test:site` fails if a page other than home uses the home card |
 | `src/pages/medidor-cuna.astro`, `src/lib/fit.ts` | Cot measurer: inside size → standard mattress size and gap (thresholds `MAX_GAP`, `TIGHT`, orientative). Runs in the browser |
 | `data/checklist.yaml`, `src/lib/schemas/checklist.ts`, `src/pages/guias/lista-recien-nacido.astro` | Newborn checklist: sections and items linking to a product, an Amazon search or our page. Ticks are kept in `localStorage` (mentioned in the privacy page). Never link infant formula or medicines (tested) |
 | `src/pages/[legal].astro` | Legal notice + privacy. Keep it in sync with what the site stores (only the checklist's `localStorage`) |

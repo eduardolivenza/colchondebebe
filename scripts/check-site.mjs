@@ -1,5 +1,9 @@
-// Checks dist/ after `pnpm build`: every internal link points to a built page, and
-// every page is in the sitemap (except 404). Exits 1 on any problem.
+// Checks dist/ after `pnpm build`. Exits 1 on any problem:
+// - every internal link points to a built page;
+// - every indexable page is in the sitemap, and noindex pages are not;
+// - SEO basics on indexable pages: title ≤ 60 characters, description 70–160, exactly one <h1>,
+//   a canonical link, and its own share image (only the home page uses /og/index.png);
+// - no JSON-LD that Amazon's rules forbid us to claim (Product, Review, AggregateRating).
 // --live <url>: instead, checks the deployed site: every sitemap URL returns 200 and
 // an unknown URL returns 404.
 import { readdirSync, readFileSync, existsSync, statSync } from "node:fs";
@@ -71,12 +75,34 @@ const exists = (path) => {
   const target = join(dist, clean);
   return existsSync(target) && (statSync(target).isFile() || existsSync(join(target, "index.html")));
 };
+const noindex = new Set();
+const unescape = (t) => t.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'");
 for (const page of pages) {
   const html = readFileSync(page, "utf8");
+  const rel = relative(dist, page);
+  const is404 = rel.startsWith("404");
   // Share image: must be one we built.
   const og = html.match(/<meta property="og:image" content="([^"]+)"/)?.[1];
-  if (!relative(dist, page).startsWith("404") && (!og || !exists(new URL(og).pathname))) {
-    errors.push(`${relative(dist, page)}: og:image ${og ?? "missing"} not built`);
+  if (!is404 && (!og || !exists(new URL(og).pathname))) {
+    errors.push(`${rel}: og:image ${og ?? "missing"} not built`);
+  }
+  if (/<meta name="robots" content="[^"]*noindex/.test(html)) noindex.add(rel);
+  else if (!is404) {
+    const title = unescape(html.match(/<title>([^<]*)<\/title>/)?.[1] ?? "");
+    const desc = unescape(html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? "");
+    const h1 = (html.match(/<h1[\s>]/g) ?? []).length;
+    if (!title || title.length > 60) errors.push(`${rel}: title has ${title.length} characters (max 60): "${title}"`);
+    if (desc.length < 70 || desc.length > 160) errors.push(`${rel}: description has ${desc.length} characters (70–160)`);
+    if (h1 !== 1) errors.push(`${rel}: ${h1} <h1> elements (expected 1)`);
+    if (!/<link rel="canonical"/.test(html)) errors.push(`${rel}: no canonical link`);
+    if (rel !== "index.html" && og?.endsWith("/og/index.png")) {
+      errors.push(`${rel}: uses the home share image; add a card in ogCards() (src/lib/og.ts)`);
+    }
+  }
+  for (const [, json] of html.matchAll(/<script type="application\/ld\+json">([^<]*)<\/script>/g)) {
+    if (/"@type":"(Product|Review|AggregateRating)"|"(aggregateRating|review)":/.test(json)) {
+      errors.push(`${rel}: JSON-LD with Product/Review/AggregateRating (forbidden, docs/AMAZON.md)`);
+    }
   }
   for (const [, href] of html.matchAll(/href="([^"]+)"/g)) {
     if (!href.startsWith("/") || href.startsWith("//")) continue;
@@ -86,12 +112,16 @@ for (const page of pages) {
 const sitemap = readdirSync(dist).filter((f) => f.startsWith("sitemap-") && f !== "sitemap-index.xml")
   .map((f) => readFileSync(join(dist, f), "utf8")).join("");
 for (const page of pages) {
-  const rel = relative(dist, page).replace(/index\.html$/, "");
+  const file = relative(dist, page);
+  const rel = file.replace(/index\.html$/, "");
   if (rel.startsWith("404")) continue;
-  if (!sitemap.includes(`/${rel}<`)) errors.push(`${rel || "/"}: missing from sitemap`);
+  const listed = sitemap.includes(`/${rel}<`);
+  if (noindex.has(file)) {
+    if (listed) errors.push(`${rel}: noindex page listed in the sitemap`);
+  } else if (!listed) errors.push(`${rel || "/"}: missing from sitemap`);
 }
 if (errors.length) {
   console.error(errors.join("\n"));
   process.exit(1);
 }
-console.log(`OK: ${pages.length} pages, internal links, share images and sitemap fine.`);
+console.log(`OK: ${pages.length} pages (${noindex.size} noindex): links, sitemap, share images, titles, descriptions, h1, canonical, JSON-LD fine.`);

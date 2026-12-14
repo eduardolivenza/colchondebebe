@@ -33,11 +33,17 @@
 - Not verified (pages unreadable by our tools): AEP enfamilia (403), EUR-Lex / UNE for EN 16890 and EN 1130. Comment in `como-elegir-colchon-bebe.astro`.
 - `docs/SEO-PLAN.md`: audit of the build and a phased plan.
 
+## 2026-12-14 · SEO phase 1
+- Titles ≤ 60 (suffix only when it fits; shorter hub titles); descriptions extended (guides, moisés, legal) and built for product pages (`src/lib/content/product-text.ts`).
+- Mattress product pages: material, "qué significa cada característica" and "cómo comprobar que encaja" sections. Accessory pages `noindex` and out of the sitemap. Sleeping-bag tips aligned with the TOG guide.
+- `/guias/` grouped by topic with intro and breadcrumbs. Sitemap `lastmod` for guides. Share cards for /divulgacion/, /aviso-legal/, /privacidad/.
+- `test:site` now enforces title, description, one H1, canonical, own share image, no forbidden JSON-LD, noindex out of the sitemap (negative-tested by breaking a built page).
+
 ## Next
 1. Add colchondebebe.com to the Associates website list (tag `solarbalcon-21` is set) and to Google Search Console (submit the sitemap).
 2. Pin verified products (`asin`) for the most common sizes (60×120, 70×140).
 3. Compatibility pages per popular cot / co-sleeper model (sizes from manufacturer sources only).
 4. TOG calculator; more guides (cuándo cambiar el colchón, cuna de viaje, protector, chichoneras, temperatura habitación).
 5. "Quiénes somos y cómo elegimos" page; Pinterest pins for the checklist.
-6. Fix the share-image check (`docs/IMPROVEMENTS.md` A10). Verify EN 16890 / EN 1130 and AEP's gap figure in a browser.
-7. SEO plan phase 0 (Search Console, www redirect) and phase 1 (`docs/SEO-PLAN.md`).
+6. Verify EN 16890 / EN 1130 and AEP's gap figure in a browser.
+7. SEO plan phase 0 (Search Console, www redirect: needs the owner's accounts), then phase 2 (`docs/SEO-PLAN.md`).
