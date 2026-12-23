@@ -20,6 +20,7 @@ Hosting: Cloudflare Workers static assets (`wrangler.jsonc`), custom domain colc
 - Branch (`feat/…`, `fix/…`, `docs/…`), commit, push, open a PR. Rebase-merge only.
 - `.github/workflows/deploy.yml` runs unit tests, `pnpm check`, build and site checks on every PR; after a merge to `main` it deploys to Cloudflare and checks the live site. Run `pnpm test:unit && pnpm check && pnpm build && pnpm test:site` locally before pushing.
 - Merging deploys to production: merge only when the user asks.
+- Dependency updates: Renovate (`renovate.json`) opens PRs on Saturdays; majors need a tick in the Dependency Dashboard issue. Never automerged.
 
 ## Layout
 

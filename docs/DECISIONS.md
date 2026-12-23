@@ -52,3 +52,6 @@ Static Astro site, data in YAML (`data/`), Cloudflare Workers static assets, no 
 
 ## 2026-12-14 · Nunito as the site font
 **Why:** the owner asked for a friendlier look; system fonts (DejaVu, Roboto) with heavy bold headings felt technical. Nunito is rounded and readable, OFL-licensed, self-hosted from `@fontsource-variable/nunito` (no third-party requests, no cookies), ≈ 40 KB for the latin file with `font-display: swap`. Alternative: `ui-rounded` system stack (free, but only Apple devices have a rounded system font).
+
+## 2026-12-23 · Renovate for dependency updates, weekly, never automerge
+**Why:** security fixes arrive without someone remembering, and the `build` check gates every PR. Same setup as homelab and fest-page: Mend-hosted app, `renovate.json`, Saturdays before 10:00 Europe/Madrid, max 5 open PRs, npm releases wait 3 days (security fixes 1 day), majors only after ticking them in the Dependency Dashboard issue. No automerge, because merging to `main` deploys to production. TypeScript stays below 7 until `astro check` supports it.
