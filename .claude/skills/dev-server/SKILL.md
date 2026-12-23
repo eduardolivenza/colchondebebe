@@ -15,7 +15,8 @@ Run everything from the project root (`colchondebebe/`).
 | Type-check | `pnpm check` (must show 0 errors) |
 | Production build | `pnpm build` (`astro build --force`: re-validates all YAML, no cache) → `dist/` |
 | Site checks | `pnpm test:site` (after build: internal links, sitemap, share images) |
-| Everything CI runs | `pnpm test:unit && pnpm check && pnpm build && pnpm test:site` |
+| Browser tests | `pnpm test:e2e` (after build: tools and phone layout, needs Google Chrome) |
+| Everything CI runs | `pnpm test:unit && pnpm check && pnpm build && pnpm test:site && pnpm test:e2e` |
 | Live check | `pnpm test:live https://colchondebebe.com` |
 | Preview build | `pnpm preview` |
 

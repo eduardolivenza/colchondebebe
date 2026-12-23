@@ -47,6 +47,8 @@ jobs:
       - run: pnpm build
       # Fails the build on broken internal links or sitemap gaps.
       - run: pnpm test:site
+      # Quiz, calculators and phone layout in Chrome (preinstalled on the runner).
+      - run: pnpm test:e2e
 
       - name: Deploy to Cloudflare
         if: env.IS_MAIN_PUSH == 'true' && env.HAS_CLOUDFLARE == 'true'

@@ -56,6 +56,11 @@
 ## 2026-12-23 · Renovate
 - Added `renovate.json` (weekly dependency PRs, see DECISIONS). Config checked with `renovate-config-validator`.
 
+## 2026-12-23 · Browser tests, merge settings
+- `e2e/` (Playwright, `pnpm test:e2e`, in CI before the deploy): quiz, cot measurer, TOG calculator, checklist, Amazon links and page width at 360 px. No problems found.
+- `data.test.ts` checks that every cot size is in all size registries.
+- GitHub merge settings now match fest-page (see DECISIONS).
+
 ## Next
 1. Add colchondebebe.com to the Associates website list (tag `solarbalcon-21` is set) and to Google Search Console (submit the sitemap).
 2. Pin verified products (`asin`) for the most common sizes (60×120, 70×140).

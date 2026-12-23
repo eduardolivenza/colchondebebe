@@ -30,9 +30,9 @@ each section. Effort: S (< 1 h), M (a session), L (several sessions). Move items
 | # | Weak point | Why it matters | Fix | Effort |
 |---|---|---|---|---|
 | A10 | **Done 2026-12-14** (`test:site` now fails on reuse of the home card). Was: **`test:site` can't catch a missing share card.** `ogImagePath()` silently falls back to the home card, which always exists, so a new page without an `ogCards()` entry passes (CLAUDE.md says the test would fail) | New pages get the generic image unnoticed | Make the fallback explicit only for 404; have `check-site.mjs` fail when a non-home page uses `/og/index.png`, or have `ogImagePath` throw in build | S |
-| A11 | **Several registries must be kept in sync by hand** (`guides.ts`, `ogCards()`, `nav`, `sizes` / `sizePages` / `sizeWords` / `standardSizes`) | Easy to forget one when adding a page or size | Tests: every `sizes` key has a `sizePages`, `sizeWords` and `standardSizes` entry; every built page has its own og card (A10). Long term, derive OG cards from page frontmatter | S |
+| A11 | **Done 2026-12-23** (size registries tested in `data.test.ts`; share cards by A10). Was: **Several registries must be kept in sync by hand** (`guides.ts`, `ogCards()`, `nav`, `sizes` / `sizePages` / `sizeWords` / `standardSizes`) | Easy to forget one when adding a page or size | Tests: every `sizes` key has a `sizePages`, `sizeWords` and `standardSizes` entry; every built page has its own og card (A10). Long term, derive OG cards from page frontmatter | S |
 | A12 | ~~Large single files: `index.astro` (441 lines), `Base.astro` (359 lines)~~ **Done 2026-12-14:** quiz in `components/Quiz.astro`, global CSS in `src/styles/global.css`, `src/lib` split into `schemas/` and `content/`. Still big: `medidor-cuna.astro` (251), `lista-recien-nacido.astro` (246) | Hard to review and change safely | Same pattern for the measurer and checklist when they next change | S |
-| A13 | **No browser tests.** Quiz, measurer and checklist DOM code is untested (only their pure logic is) | A selector or markup change can break a tool with CI green | A few Playwright smoke tests (answer quiz → cards with tagged Amazon links; measurer 60×120 → "exacto"; tick + reload keeps tick) | M |
+| A13 | **Done 2026-12-23** (`e2e/`, `pnpm test:e2e`). Was: **No browser tests.** Quiz, measurer and checklist DOM code is untested (only their pure logic is) | A selector or markup change can break a tool with CI green | A few Playwright smoke tests (answer quiz → cards with tagged Amazon links; measurer 60×120 → "exacto"; tick + reload keeps tick) | M |
 | A14 | **No JS fallback** (`<noscript>`) for the measurer (quiz done 2026-12-14) | Rare, but a blank tool looks broken | A one-line `<noscript>` pointing to `/colchones/` and the size guide | S |
 | A15 | **No security headers** (`public/_headers` missing): no CSP, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy` | Cheap hardening, small trust/SEO signal | Add `public/_headers` (Cloudflare static assets supports it); CSP `default-src 'self'` with JSON-LD allowed | S |
 | A16 | `www.colchondebebe.com` not attached (noted in `wrangler.jsonc`) | Visitors typing www get an error | Redirect rule www → apex in Cloudflare | S |
@@ -74,7 +74,7 @@ Grouped by goal; the first three groups are where the traffic and revenue are.
 2. Search Console + Bing Webmaster Tools; monitor queries to plan pages.
 
 ### 4. Engineering health
-1. Fix A10–A11 (registry tests), then A13 (Playwright smoke), A15–A16 (headers, www).
+1. A15–A16 (headers, www).
 2. Split the measurer and checklist pages like the quiz (A12).
 3. Lighthouse budget in CI (performance, accessibility ≥ 95) to protect the light, static pages.
 
