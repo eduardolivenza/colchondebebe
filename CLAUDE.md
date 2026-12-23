@@ -11,14 +11,14 @@ Sister project of `../balcony-solar` (same stack and rules).
 ## Stack and commands
 
 Astro 7 (static), TypeScript 6 (pinned: `astro check` doesn't support TS 7), pnpm.
-`pnpm dev` (http://localhost:4321) · `pnpm check` · `pnpm build` · `pnpm test:unit` (`src/lib/*.test.ts`, Node's test runner) · `pnpm test:site` (on `dist/` after build: internal links, sitemap, share images, and SEO basics: title ≤ 60, description 70–160, one H1, canonical, no Product/Review JSON-LD) · `pnpm test` (both) · `pnpm test:live <url>`.
+`pnpm dev` (http://localhost:4321) · `pnpm check` · `pnpm build` · `pnpm test:unit` (`src/lib/*.test.ts`, Node's test runner) · `pnpm test:site` (on `dist/` after build: internal links, sitemap, share images, and SEO basics: title ≤ 60, description 70–160, one H1, canonical, no Product/Review JSON-LD) · `pnpm test` (both) · `pnpm test:e2e` (Playwright in the installed Chrome at phone size, after build: quiz, measurer, TOG calculator, checklist, page width) · `pnpm test:live <url>`.
 Hosting: Cloudflare Workers static assets (`wrangler.jsonc`), custom domain colchondebebe.com.
 
 ## Git workflow (always)
 
 - Repo: github.com/eduardolivenza/colchondebebe (public). `main` is protected: changes only through a pull request, and the `build` check must pass.
-- Branch (`feat/…`, `fix/…`, `docs/…`), commit, push, open a PR. Rebase-merge only.
-- `.github/workflows/deploy.yml` runs unit tests, `pnpm check`, build and site checks on every PR; after a merge to `main` it deploys to Cloudflare and checks the live site. Run `pnpm test:unit && pnpm check && pnpm build && pnpm test:site` locally before pushing.
+- Branch (`feat/…`, `fix/…`, `docs/…`), commit, push, open a PR. GitHub allows merge commits, squash and rebase (same settings as fest-page).
+- `.github/workflows/deploy.yml` runs unit tests, `pnpm check`, build, site checks and browser tests on every PR; after a merge to `main` it deploys to Cloudflare and checks the live site. Run `pnpm test:unit && pnpm check && pnpm build && pnpm test:site && pnpm test:e2e` locally before pushing.
 - Merging deploys to production: merge only when the user asks.
 - Dependency updates: Renovate (`renovate.json`) opens PRs on Saturdays; majors need a tick in the Dependency Dashboard issue. Never automerged.
 

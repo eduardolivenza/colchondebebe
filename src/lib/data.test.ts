@@ -8,6 +8,9 @@ import { productSchema, sizes, type Size } from "./schemas/product.ts";
 import { guides } from "./content/guides.ts";
 import { checklistSectionSchema } from "./schemas/checklist.ts";
 import { productDescription } from "./content/product-text.ts";
+import { sizePages } from "./content/size-pages.ts";
+import { standardSizes } from "./fit.ts";
+import { searchQuery } from "./recommend.ts";
 
 const root = new URL("../../", import.meta.url);
 const productDir = new URL("data/products/", root);
@@ -98,5 +101,23 @@ test("mattress pages get a 120–155 character description", () => {
     if (data.category !== "colchon") continue;
     const d = productDescription({ ...data, id: file.replace(/\.yaml$/, "") });
     assert.ok(d.length >= 120 && d.length <= 155, `${file}: ${d.length} characters: ${d}`);
+  }
+});
+
+test("every cot size has a landing page text, search words and (if fixed) a measurer entry", () => {
+  const keys = Object.keys(sizes) as Size[];
+  assert.deepEqual(Object.keys(sizePages).sort(), [...keys].sort());
+  for (const size of keys) {
+    const query = searchQuery({ size, material: "any", priorities: [] });
+    if (size === "moises") {
+      assert.match(query, /moises/);
+      continue;
+    }
+    assert.ok(query.endsWith(size), `${size}: search is "${query}"`);
+    const [width, length] = size.split("x").map(Number);
+    assert.ok(
+      standardSizes.some((s) => s.page === size && s.width === width && s.length === length),
+      `${size}: missing or wrong in standardSizes (fit.ts)`,
+    );
   }
 });

@@ -211,11 +211,12 @@ erDiagram
 | `pnpm test:unit` | Amazon URLs, quiz ranking, fit thresholds, product/checklist/guide consistency, formula ban |
 | `pnpm check` | Type errors in `.astro` and `.ts` |
 | `pnpm test:site` | Broken internal links, sitemap gaps (and noindex pages in it), og:image not built or the home card reused, title > 60, description outside 70–160, H1 count ≠ 1, missing canonical, forbidden JSON-LD |
+| `pnpm test:e2e` | Quiz, measurer, TOG calculator or checklist broken in the browser, script errors, pages wider than a phone |
 | `pnpm test:live` (after deploy) | Every sitemap URL returns 200 live; unknown URL returns 404 (retries during DNS warm-up) |
 
 ## 10. Deployment
 
-PR → CI job `build` (unit, check, build, site) must pass → rebase-merge into `main` (only when the
+PR → CI job `build` (unit, check, build, site, e2e) must pass → merge into `main` (only when the
 owner asks) → same job deploys with `wrangler deploy` and runs the live check. Secrets:
 `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`; variable `SITE_URL`. Without them, deploy/live check are
 skipped with a notice.
