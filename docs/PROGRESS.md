@@ -53,6 +53,9 @@
 - Mobile nav fades at the right edge to show it scrolls; product specs stacked on phones; guide notes as a soft info box, tables as rounded cards, coloured list bullets; form controls use the site font.
 - Checked in headless Chrome at 390 and 1280 px, light and dark, quiz result and measurer.
 
+## 2026-12-23 · Renovate
+- Added `renovate.json` (weekly dependency PRs, see DECISIONS). Config checked with `renovate-config-validator`.
+
 ## Next
 1. Add colchondebebe.com to the Associates website list (tag `solarbalcon-21` is set) and to Google Search Console (submit the sitemap).
 2. Pin verified products (`asin`) for the most common sizes (60×120, 70×140).

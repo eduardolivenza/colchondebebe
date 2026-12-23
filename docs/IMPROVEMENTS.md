@@ -36,7 +36,7 @@ each section. Effort: S (< 1 h), M (a session), L (several sessions). Move items
 | A14 | **No JS fallback** (`<noscript>`) for the measurer (quiz done 2026-12-14) | Rare, but a blank tool looks broken | A one-line `<noscript>` pointing to `/colchones/` and the size guide | S |
 | A15 | **No security headers** (`public/_headers` missing): no CSP, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy` | Cheap hardening, small trust/SEO signal | Add `public/_headers` (Cloudflare static assets supports it); CSP `default-src 'self'` with JSON-LD allowed | S |
 | A16 | `www.colchondebebe.com` not attached (noted in `wrangler.jsonc`) | Visitors typing www get an error | Redirect rule www → apex in Cloudflare | S |
-| A17 | No dependency update automation; pins are exact (astro, wrangler, resvg) | Security fixes arrive only when someone remembers | Dependabot or Renovate weekly, grouped, CI gates them | S |
+| A17 | **Done 2026-12-23** (Renovate, `renovate.json`). Was: No dependency update automation; pins are exact (astro, wrangler, resvg) | Security fixes arrive only when someone remembers | Dependabot or Renovate weekly, grouped, CI gates them | S |
 | A18 | ~~Leftovers from balcony-solar: German law refs in `operator.ts`, "Impressum" in `operator.yaml`~~ **Done 2026-12-14** | Confusing; the site is Spain-only | Reword to LSSI only | S |
 | A19 | ~~Untracked screenshots in the repo root~~ **Done 2026-12-14:** deleted, `/*.png` ignored | | | |
 | A20 | Operator's NIF and home address are in a public repo (needed on `/aviso-legal/` by LSSI, but the repo also keeps history) | Personal data exposure is wider than the site itself | Acceptable trade-off if intentional; otherwise consider a business/coworking address. Record the choice in DECISIONS | S |
@@ -74,7 +74,7 @@ Grouped by goal; the first three groups are where the traffic and revenue are.
 2. Search Console + Bing Webmaster Tools; monitor queries to plan pages.
 
 ### 4. Engineering health
-1. Fix A10–A11 (registry tests), then A13 (Playwright smoke), A15–A17 (headers, www, Renovate).
+1. Fix A10–A11 (registry tests), then A13 (Playwright smoke), A15–A16 (headers, www).
 2. Split the measurer and checklist pages like the quiz (A12).
 3. Lighthouse budget in CI (performance, accessibility ≥ 95) to protect the light, static pages.
 
