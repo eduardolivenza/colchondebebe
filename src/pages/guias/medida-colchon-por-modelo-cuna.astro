@@ -1,0 +1,85 @@
+---
+import Guide from "../../layouts/Guide.astro";
+import ProductCard from "../../components/ProductCard.astro";
+import { barCots, ownMattressCots } from "../../lib/content/cot-models";
+import { getAmazon, getProducts } from "../../lib/data";
+
+const amazon = await getAmazon();
+const products = await getProducts();
+const cards = ["colchon-cuna-60x120-espuma", "colchon-cuna-70x140-espuma"].map((id) => products.find((p) => p.id === id)!);
+const sources = [...new Map([...barCots, ...ownMattressCots].map((c) => [c.source, c])).values()];
+---
+
+<Guide slug="medida-colchon-por-modelo-cuna">
+  <p>
+    En una <strong>cuna de barrotes</strong> eliges tú el colchón: casi siempre es de 60 × 120 o 70 × 140 cm. En una{" "}
+    <strong>cuna de colecho</strong> es distinto: los manuales que hemos leído piden usar solo el colchón original de la
+    marca, así que ahí la medida no basta para comprar otro.
+  </p>
+
+  <h2>Cunas de barrotes</h2>
+  <table class="models">
+    <thead><tr><th>Cuna</th><th>Medida (cm)</th></tr></thead>
+    <tbody>
+      {barCots.map((c) => (
+        <tr>
+          <td><strong>{c.brand}</strong> {c.model}<span class="note">{c.note}</span></td>
+          <td><a href={`/colchones/${c.page}/`}>{c.size}</a></td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <p>
+    La medida de la cuna y la del colchón pueden variar unos centímetros. Mide el interior y comprueba el hueco con el{" "}
+    <a href="/medidor-cuna/">medidor de cuna</a>: entre el colchón y los laterales no deben quedar más de 3 cm.
+  </p>
+  <div class="grid">{cards.map((p) => <ProductCard product={p} amazon={amazon} />)}</div>
+
+  <h2>Cunas de colecho, minicunas y cunas ovaladas</h2>
+  <p class="band">
+    <strong>Usa el colchón original.</strong> Los manuales de Chicco Next2Me y Kinderkraft NESTE GROW advierten de peligro
+    de asfixia si se añade otro colchón. Si necesitas cambiarlo, pide el recambio a la marca.
+  </p>
+  <table class="models">
+    <thead><tr><th>Cuna</th><th>Medida (cm)</th></tr></thead>
+    <tbody>
+      {ownMattressCots.map((c) => (
+        <tr>
+          <td><strong>{c.brand}</strong> {c.model}<span class="note">{c.note}</span></td>
+          <td>{c.size ?? "No consta"}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <p>
+    «No consta» significa que la fuente del fabricante que hemos leído no da la medida. La medida sirve también para
+    elegir <a href="/producto/sabanas-bajeras-ajustables/">sábanas bajeras</a> que queden tensas.
+  </p>
+
+  <h2>Si tu cuna no está en la lista</h2>
+  <ol>
+    <li>Busca el modelo exacto en la etiqueta de la cuna: una misma marca cambia de medida entre versiones.</li>
+    <li>Mira en el manual la medida, el <strong>grosor máximo</strong> y si permite otro colchón.</li>
+    <li>Si es una cuna de barrotes, mide el interior y usa el <a href="/medidor-cuna/">medidor de cuna</a>.</li>
+  </ol>
+  <p>Más sobre cómo medir en <a href="/guias/medidas-colchon-cuna/">medidas de colchón de cuna</a>.</p>
+
+  <h2>Fuentes</h2>
+  <p>Páginas, catálogos y manuales de los fabricantes, leídos el 24 de diciembre de 2026. Los fabricantes pueden cambiar sus modelos.</p>
+  <ul>
+    {sources.map((c) => (
+      <li>{c.brand}: <a href={c.source} rel="noopener">{c.brand === "Micuna" ? "catálogo 2024" : c.brand === "IKEA" ? "cunas y minicunas" : c.brand === "Stokke" ? "medidas de los colchones Sleepi" : c.brand === "Snüz" ? "medidas de los colchones SnuzPod" : c.model}</a></li>
+    ))}
+  </ul>
+</Guide>
+
+<style>
+  .models td:last-child {
+    white-space: nowrap;
+  }
+  .note {
+    display: block;
+    font-size: 0.9rem;
+    opacity: 0.8;
+  }
+</style>

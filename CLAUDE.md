@@ -36,6 +36,7 @@ Hosting: Cloudflare Workers static assets (`wrangler.jsonc`), custom domain colc
 | `src/lib/content/site.ts` | Site name, nav, mandatory Amazon sentence |
 | `src/layouts/Base.astro`, `Guide.astro`, `src/styles/global.css` | Page shell (header, footer with disclosure), guide shell; site-wide CSS and design tokens |
 | `src/pages/index.astro`, `src/components/Quiz.astro` | Home; the quiz (form, results, browser script) |
+| `src/lib/content/cot-models.ts` | Mattress size per cot model, manufacturer sources only (guide `medida-colchon-por-modelo-cuna`) |
 | `src/pages/colchones/index.astro`, `colchones/[size].astro` | Mattresses by size, and one landing page per size (`/colchones/60x120/`…), text in `src/lib/content/size-pages.ts` |
 | `src/pages/accesorios.astro`, `producto/[id].astro`, `src/lib/content/product-text.ts` | Accessories and one page per catalogue entry, generated from the YAML; mattress pages get material, feature and fit sections and a built description. Accessory pages are `noindex` and out of the sitemap (`astro.config.mjs`) |
 | `src/components/ProductCard.astro`, `Illustration.astro` | Product card (max 3 chips); our own SVG illustrations per category (no Amazon images) |

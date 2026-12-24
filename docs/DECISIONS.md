@@ -58,3 +58,6 @@ Static Astro site, data in YAML (`data/`), Cloudflare Workers static assets, no 
 
 ## 2026-12-23 · Merge settings as in fest-page, `main` stays protected
 Merge commits, squash and rebase are all allowed and the "Update branch" button is off (owner's request). `main` stays protected: a pull request and a passing `build` check, admins included. Replaces the rebase-only rule.
+
+## 2026-12-24 · No generic mattress links for co-sleepers in the cot model guide
+**Why:** the Chicco Next2Me and Kinderkraft NESTE GROW manuals allow only the original mattress and warn of suffocation; Jané recommends the same. The guide sends readers to the brand for a replacement and links only bar cots to mattresses. Fewer affiliate clicks, but it's a baby safety topic.

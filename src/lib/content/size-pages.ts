@@ -81,9 +81,14 @@ export const sizePages: Record<Size, SizePage> = {
       "Colchón para cuna de colecho (50x90 y otras medidas): cómo acertar con la medida y por qué debe quedar a ras de la cama.",
     intro: [
       "Las cunas de colecho se acoplan a la cama de los padres. Muchas usan colchones de unos 50 × 90 cm, pero la medida depende del modelo.",
+      "Antes de comprar, mira el manual: varias marcas, como Chicco o Kinderkraft, piden usar solo su colchón original por seguridad. En ese caso, pide el recambio a la marca.",
       "Además de encajar sin huecos, el colchón debe tener el grosor que indica el fabricante para que la cuna quede bien ajustada a la cama.",
     ],
     faqs: [
+      {
+        q: "¿Sirve cualquier colchón en una cuna de colecho?",
+        a: "No. Los manuales de Chicco Next2Me y Kinderkraft NESTE GROW, por ejemplo, exigen el colchón original. Usa otro solo si el manual de tu cuna lo permite y coinciden medida y grosor.",
+      },
       {
         q: "¿Puedo poner un colchón más grueso en la cuna de colecho?",
         a: "No es recomendable: el fabricante calcula la altura del lateral y el ajuste con la cama para el grosor que indica. Usa la medida y el grosor del manual.",

@@ -66,10 +66,16 @@
 - Site added to Google Search Console and Bing Webmaster Tools (by the owner).
 - Quiz browser test reloads per size (it clicked while the page was still scrolling).
 
+## 2026-12-24 · Mattress size by cot model
+- New guide `medida-colchon-por-modelo-cuna`, data in `src/lib/content/cot-models.ts` (manufacturer sources only).
+- Co-sleeper manuals (Chicco, Kinderkraft) demand the original mattress: added to `/colchones/50x90/`, its product and the sizes guide, which no longer links co-sleepers to an Amazon search.
+- Fixed words glued to links on three live pages; `pnpm test:site` now catches it.
+- Missing: Chicco sizes (chicco.es blocks automated reading), Maxi-Cosi Iora, Joie Roomie, Cybex. Add from their manuals.
+
 ## Next
 1. Add colchondebebe.com to the Associates website list (tag `solarbalcon-21` is set).
 2. Pin verified products (`asin`) for the most common sizes (60×120, 70×140).
-3. Compatibility pages per popular cot / co-sleeper model (sizes from manufacturer sources only).
+3. Extend `cot-models.ts` with the missing models above; own page per model only if Search Console shows demand.
 4. TOG calculator; more guides (cuándo cambiar el colchón, cuna de viaje, protector, chichoneras, temperatura habitación).
 5. "Quiénes somos y cómo elegimos" page; Pinterest pins for the checklist.
 6. Verify EN 16890 / EN 1130 and AEP's gap figure in a browser.

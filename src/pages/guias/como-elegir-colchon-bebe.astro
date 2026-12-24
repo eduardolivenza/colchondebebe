@@ -67,7 +67,7 @@ const examples = (["espuma", "coco", "latex", "muelles"] as const).map(byMateria
 
   <h2>Colchones por material</h2>
   <p>
-    Un tipo de colchón de cada material, con enlace a la búsqueda en Amazon.es. Mira también las otras medidas en
+    Un tipo de colchón de cada material, con enlace a la búsqueda en Amazon.es. Mira también las otras medidas en{" "}
     <a href="/colchones/">colchones por medida</a>.
   </p>
   <div class="grid">{examples.map((p) => <ProductCard product={p} amazon={amazon} />)}</div>

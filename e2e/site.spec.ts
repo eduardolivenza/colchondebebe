@@ -124,3 +124,11 @@ test("buying guides link to the right mattresses", async ({ page }) => {
   await expect(cards).toHaveCount(4);
   for (const link of await cards.locator("a.btn").all()) await expectAmazonLink(link);
 });
+
+test("cot model guide: bar cots link to mattresses, co-sleepers never do", async ({ page }) => {
+  await page.goto("/guias/medida-colchon-por-modelo-cuna/");
+  const [bar, own] = [page.locator("table.models").nth(0), page.locator("table.models").nth(1)];
+  await expect(bar.locator("tr", { hasText: "IKEA" }).locator('a[href="/colchones/60x120/"]')).toBeVisible();
+  await expect(own.locator("tr", { hasText: "Next2Me Dream" })).toBeVisible();
+  await expect(own.locator("a")).toHaveCount(0);
+});
