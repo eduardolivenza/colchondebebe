@@ -3,6 +3,7 @@
 // - every indexable page is in the sitemap, and noindex pages are not;
 // - SEO basics on indexable pages: title ≤ 60 characters, description 70–160, exactly one <h1>,
 //   a canonical link, and its own share image (only the home page uses /og/index.png);
+// - no word glued to a link or bold text (Astro drops a line break before a tag: write {" "});
 // - no JSON-LD that Amazon's rules forbid us to claim (Product, Review, AggregateRating).
 // --live <url>: instead, checks the deployed site: every sitemap URL returns 200 and
 // an unknown URL returns 404.
@@ -85,6 +86,10 @@ for (const page of pages) {
   const og = html.match(/<meta property="og:image" content="([^"]+)"/)?.[1];
   if (!is404 && (!og || !exists(new URL(og).pathname))) {
     errors.push(`${rel}: og:image ${og ?? "missing"} not built`);
+  }
+  const prose = html.replace(/<(script|style|svg)\b[\s\S]*?<\/\1>/g, "");
+  for (const [m] of prose.matchAll(/[\p{L}\d,;:]<(?:a|strong|em)\b[^>]*>[\p{L}\d«¿]|\p{L}<\/(?:a|strong|em)>\p{L}/gu)) {
+    errors.push(`${rel}: missing space at "${m}"`);
   }
   if (/<meta name="robots" content="[^"]*noindex/.test(html)) noindex.add(rel);
   else if (!is404) {

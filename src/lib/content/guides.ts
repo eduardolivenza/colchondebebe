@@ -44,6 +44,14 @@ export const guides = [
     updated: "2026-12-14",
   },
   {
+    slug: "medida-colchon-por-modelo-cuna",
+    topic: "colchon",
+    title: "Medida del colchón según tu cuna: marca y modelo",
+    description: "Qué medida de colchón lleva tu cuna IKEA, Micuna, Stokke, Chicco, Kinderkraft o Lionelo, según el fabricante, y cuándo usar solo el original.",
+    published: "2026-12-24",
+    updated: "2026-12-24",
+  },
+  {
     slug: "sueno-seguro",
     topic: "sueno",
     title: "Sueño seguro del recién nacido",
