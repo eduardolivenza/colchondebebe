@@ -1,5 +1,15 @@
 ---
 import Guide from "../../layouts/Guide.astro";
+import ProductCard from "../../components/ProductCard.astro";
+import { getAmazon, getProducts } from "../../lib/data";
+import type { Material } from "../../lib/schemas/product";
+
+const amazon = await getAmazon();
+const products = await getProducts();
+/** First mattress of each material in the table below (catalogue order: 60 × 120 first). */
+const byMaterial = (m: Material) => products.find((p) => p.category === "colchon" && p.material === m)!;
+const link = (m: Material) => `/producto/${byMaterial(m).id}/`;
+const examples = (["espuma", "coco", "latex", "muelles"] as const).map(byMaterial);
 ---
 
 <Guide slug="como-elegir-colchon-bebe">
@@ -35,10 +45,10 @@ import Guide from "../../layouts/Guide.astro";
   <table>
     <thead><tr><th>Material</th><th>A favor</th><th>A tener en cuenta</th></tr></thead>
     <tbody>
-      <tr><td>Espuma</td><td>Ligero, firme, el más común y económico</td><td>Mira la densidad declarada; las espumas muy ligeras se deforman antes</td></tr>
-      <tr><td>Fibra de coco</td><td>Muy firme y transpirable</td><td>Suele ser más caro; a veces combinado con látex</td></tr>
-      <tr><td>Látex</td><td>Elástico, duradero, transpirable</td><td>No si hay alergia al látex en casa</td></tr>
-      <tr><td>Muelles ensacados</td><td>Buena ventilación</td><td>Más pesado; no debe ceder en los bordes</td></tr>
+      <tr><td><a href={link("espuma")}>Espuma</a></td><td>Ligero, firme, el más común y económico</td><td>Mira la densidad declarada; las espumas muy ligeras se deforman antes</td></tr>
+      <tr><td><a href={link("coco")}>Fibra de coco</a></td><td>Muy firme y transpirable</td><td>Suele ser más caro; a veces combinado con látex</td></tr>
+      <tr><td><a href={link("latex")}>Látex</a></td><td>Elástico, duradero, transpirable</td><td>No si hay alergia al látex en casa</td></tr>
+      <tr><td><a href={link("muelles")}>Muelles ensacados</a></td><td>Buena ventilación</td><td>Más pesado; no debe ceder en los bordes</td></tr>
     </tbody>
   </table>
 
@@ -54,6 +64,13 @@ import Guide from "../../layouts/Guide.astro";
     Un colchón usado puede estar deformado, haber perdido firmeza o acumular humedad. Si reutilizas uno, comprueba que
     siga firme, plano, sin manchas ni olores y que encaje bien en la cuna.
   </p>
+
+  <h2>Colchones por material</h2>
+  <p>
+    Un tipo de colchón de cada material, con enlace a la búsqueda en Amazon.es. Mira también las otras medidas en
+    <a href="/colchones/">colchones por medida</a>.
+  </p>
+  <div class="grid">{examples.map((p) => <ProductCard product={p} amazon={amazon} />)}</div>
 
   <h2>Fuentes</h2>
   <ul>

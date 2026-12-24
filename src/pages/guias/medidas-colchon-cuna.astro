@@ -1,5 +1,19 @@
 ---
 import Guide from "../../layouts/Guide.astro";
+import { amazonRel, amazonUrl } from "../../lib/amazon";
+import { getAmazon } from "../../lib/data";
+import { searchQuery } from "../../lib/recommend";
+import type { Size } from "../../lib/schemas/product";
+
+const amazon = await getAmazon();
+const rows: { size: Size; label: string; use: string }[] = [
+  { size: "60x120", label: "60 × 120 cm", use: "Cuna estándar, la más común" },
+  { size: "70x140", label: "70 × 140 cm", use: "Cuna convertible en cama (sirve más años)" },
+  { size: "50x80", label: "50 × 80 cm (y 40 × 80, 45 × 85…)", use: "Minicunas, según el modelo" },
+  { size: "50x90", label: "50 × 90 cm (y otras)", use: "Cunas de colecho, según el modelo" },
+  { size: "moises", label: "Variable", use: "Moisés, capazos y cestos" },
+];
+const search = (size: Size) => amazonUrl({ search: searchQuery({ size, material: "any", priorities: [] }) }, amazon);
 ---
 
 <Guide slug="medidas-colchon-cuna">
@@ -8,13 +22,15 @@ import Guide from "../../layouts/Guide.astro";
     las más habituales en España y cómo acertar.
   </p>
   <table>
-    <thead><tr><th>Medida del colchón</th><th>Para</th></tr></thead>
+    <thead><tr><th>Medida del colchón</th><th>Para</th><th>Comprar</th></tr></thead>
     <tbody>
-      <tr><td>60 × 120 cm</td><td>Cuna estándar, la más común</td></tr>
-      <tr><td>70 × 140 cm</td><td>Cuna convertible en cama (sirve más años)</td></tr>
-      <tr><td>50 × 80 cm (y 40 × 80, 45 × 85…)</td><td>Minicunas, según el modelo</td></tr>
-      <tr><td>50 × 90 cm (y otras)</td><td>Cunas de colecho, según el modelo</td></tr>
-      <tr><td>Variable</td><td>Moisés, capazos y cestos</td></tr>
+      {rows.map((r) => (
+        <tr>
+          <td><a href={`/colchones/${r.size}/`}>{r.label}</a></td>
+          <td>{r.use}</td>
+          <td><a href={search(r.size)} rel={amazonRel} target="_blank" aria-label={`Ver colchones ${r.label} en Amazon`}>Amazon&nbsp;↗</a></td>
+        </tr>
+      ))}
     </tbody>
   </table>
 

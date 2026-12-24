@@ -61,8 +61,13 @@
 - `data.test.ts` checks that every cot size is in all size registries.
 - GitHub merge settings now match fest-page (see DECISIONS).
 
+## 2026-12-24 · Guides link to mattresses
+- `medidas-colchon-cuna`: each size links to its page and to an Amazon search. `como-elegir-colchon-bebe`: materials link to a mattress, and one product card per material.
+- Site added to Google Search Console and Bing Webmaster Tools (by the owner).
+- Quiz browser test reloads per size (it clicked while the page was still scrolling).
+
 ## Next
-1. Add colchondebebe.com to the Associates website list (tag `solarbalcon-21` is set) and to Google Search Console (submit the sitemap).
+1. Add colchondebebe.com to the Associates website list (tag `solarbalcon-21` is set).
 2. Pin verified products (`asin`) for the most common sizes (60×120, 70×140).
 3. Compatibility pages per popular cot / co-sleeper model (sizes from manufacturer sources only).
 4. TOG calculator; more guides (cuándo cambiar el colchón, cuna de viaje, protector, chichoneras, temperatura habitación).
