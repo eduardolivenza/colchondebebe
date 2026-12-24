@@ -27,7 +27,7 @@ phases should be re-ordered by what it shows. Related: `docs/IMPROVEMENTS.md` (A
 
 ## Phase 0 · Measure (do first, S)
 
-1. Add the domain to **Google Search Console** (DNS verification in Cloudflare) and **Bing Webmaster
+1. **Done by 2026-12-24.** Add the domain to **Google Search Console** (DNS verification in Cloudflare) and **Bing Webmaster
    Tools**; submit `sitemap-index.xml`.
 2. **www → apex redirect** (Cloudflare redirect rule) so links to www aren't lost.
 3. Dedicated Amazon tracking ID, ideally one per placement (quiz, size pages, product pages, checklist),

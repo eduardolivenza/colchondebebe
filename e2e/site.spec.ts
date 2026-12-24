@@ -28,9 +28,11 @@ test("quiz: answers become a search, matching mattresses and accessories", async
 test("quiz: every cot size gives at least one mattress", async ({ page }) => {
   await page.goto("/");
   const sizes = page.locator('#quiz input[name="size"]');
-  expect(await sizes.count()).toBeGreaterThan(0);
-  for (const size of await sizes.all()) {
-    await size.check({ force: true });
+  const count = await sizes.count();
+  expect(count).toBeGreaterThan(0);
+  for (let i = 0; i < count; i++) {
+    await page.goto("/"); // fresh page: the results scroll smoothly, which would move the next click
+    await sizes.nth(i).check({ force: true });
     await page.locator("#quiz button[type=submit]").click();
     await expect(page.locator("#r-list article").first()).toBeVisible();
   }
@@ -109,4 +111,16 @@ test("every page fits a phone screen", async ({ page }) => {
       await expectNoSideScroll(page);
     });
   }
+});
+
+test("buying guides link to the right mattresses", async ({ page }) => {
+  await page.goto("/guias/medidas-colchon-cuna/");
+  const row = page.locator("article table tr", { hasText: "70 × 140" });
+  await expect(row.locator('a[href="/colchones/70x140/"]')).toBeVisible();
+  expect(await expectAmazonLink(row.locator("a[target=_blank]"))).toBe("colchon cuna 70x140");
+
+  await page.goto("/guias/como-elegir-colchon-bebe/");
+  const cards = page.locator("article.product");
+  await expect(cards).toHaveCount(4);
+  for (const link of await cards.locator("a.btn").all()) await expectAmazonLink(link);
 });
